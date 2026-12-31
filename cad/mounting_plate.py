@@ -41,8 +41,6 @@ BOLT_EDGE = 0.75
 BOLT_PITCH_X = 4.5
 BOLT_PITCH_Y = 2.5
 CENTER_DIA = 1.0
-CBORE_DIA = 1.5
-CBORE_DEPTH = 0.375
 CENTER_X = WIDTH / 2.0
 CENTER_Y = DEPTH / 2.0
 
@@ -99,13 +97,7 @@ def build_mounting_plate() -> cq.Workplane:
         .circle(CENTER_DIA / 2.0)
         .extrude(THICKNESS + 0.1)
     )
-    cbore = (
-        cq.Workplane("XY")
-        .transformed(offset=(CENTER_X, CENTER_Y, THICKNESS - CBORE_DEPTH))
-        .circle(CBORE_DIA / 2.0)
-        .extrude(CBORE_DEPTH + 0.05)
-    )
-    return plate.cut(through).cut(cbore)
+    return plate.cut(through)
 
 
 def _compound_edges(compound) -> list:
@@ -645,46 +637,6 @@ def draw_dimension(
     sheet.text(mx, my + TEXT_H * 0.35, label)
 
 
-def draw_counterbore_symbol(sheet: Sheet, x: float, y: float, size: float = TEXT_H) -> float:
-    """ASME counterbore symbol. Returns the width used."""
-    w = size * 0.72
-    h = size * 0.55
-    top = y - h
-    sheet.line(x, top, x, y, "annotation")
-    sheet.line(x, y, x + w, y, "annotation")
-    sheet.line(x + w, y, x + w, top, "annotation")
-    return w + 0.5
-
-
-def draw_depth_symbol(sheet: Sheet, x: float, y: float, size: float = TEXT_H) -> float:
-    """ASME depth symbol: a downward arrow. Returns the width used."""
-    w = size * 0.62
-    top = y - size * 0.78
-    mid = x + w / 2.0
-    sheet.line(mid, top, mid, y - size * 0.22, "annotation")
-    sheet.polygon(
-        [(mid, y), (x, y - size * 0.32), (x + w, y - size * 0.32)],
-        "annotation",
-    )
-    return w + 0.35
-
-
-def draw_counterbore_callout(sheet: Sheet, x: float, y: float) -> None:
-    """Y14.5 counterbore note: diameter, THRU, counterbore, and depth."""
-    cursor = x
-    cursor += sheet.diameter_symbol(cursor, y)
-    sheet.text(cursor, y, "1 THRU", size=TEXT_H, anchor="start")
-    cursor = x
-    y2 = y + 4.8
-    cursor += draw_counterbore_symbol(sheet, cursor, y2)
-    cursor += sheet.diameter_symbol(cursor, y2)
-    sheet.text(cursor, y2, "1 1/2", size=TEXT_H, anchor="start")
-    # Space before the depth symbol; no space between that symbol and 3/8.
-    cursor += 13.0
-    cursor += draw_depth_symbol(sheet, cursor, y2)
-    sheet.text(cursor, y2, "3/8", size=TEXT_H, anchor="start")
-
-
 def draw_leader(
     sheet: Sheet,
     tip: tuple[float, float],
@@ -786,7 +738,7 @@ def annotate(sheet: Sheet) -> None:
 
     for x, y in hole_centers:
         cx, cy = top_model(x, y)
-        radius = (CBORE_DIA / 2.0 if (x, y) == (CENTER_X, CENTER_Y) else BOLT_DIA / 2.0) * MM
+        radius = (CENTER_DIA / 2.0 if (x, y) == (CENTER_X, CENTER_Y) else BOLT_DIA / 2.0) * MM
         # Horizontal center mark, extended if this hole is used for a location dimension.
         left = cx - radius - CENTER_EXT
         right = cx + radius + CENTER_EXT
@@ -879,7 +831,6 @@ def annotate(sheet: Sheet) -> None:
     draw_extension(sheet, part_right + EXT_GAP, front_top, dim_front_right + EXT_OVER, front_top)
     draw_extension(sheet, part_right + EXT_GAP, FRONT_BOTTOM, dim_front_right + EXT_OVER, FRONT_BOTTOM)
     draw_dimension(sheet, dim_front_right, front_top, dim_front_right, FRONT_BOTTOM, "1")
-    # Counterbore depth is given once, in the hole callout.
 
     # --- Hole callouts on the top view ---
     # Repeated holes: diameter first, then the count in words.
@@ -893,18 +844,21 @@ def annotate(sheet: Sheet) -> None:
     sheet.diameter_symbol(sym_x, elbow[1] - 1.6)
     sheet.text(sym_x + 5.2, elbow[1] - 1.6, "1/2, 4 HOLES", size=TEXT_H, anchor="start")
 
-    # Center hole and counterbore. The note sits in the open area to the
-    # right of the top view, and the leader leaves the counterbore radially.
+    # Center through hole. The note sits in the open area to the right of
+    # the top view, and the leader leaves the hole radially.
     cx, cy = top_model(CENTER_X, CENTER_Y)
-    cb_r = (CBORE_DIA / 2.0) * MM
+    hole_r = (CENTER_DIA / 2.0) * MM
     angle2 = math.radians(-28)
-    tip2 = (cx + cb_r * math.cos(angle2), cy + cb_r * math.sin(angle2))
+    tip2 = (cx + hole_r * math.cos(angle2), cy + hole_r * math.sin(angle2))
     elbow2 = (part_right + 28.0, tip2[1] - 16.0)
     land_end = elbow2[0] + 8.0
     sheet.line(tip2[0], tip2[1], elbow2[0], elbow2[1], "leader")
     sheet.line(elbow2[0], elbow2[1], land_end, elbow2[1], "leader")
     sheet.polygon(arrowhead(tip2, (tip2[0] - elbow2[0], tip2[1] - elbow2[1])), "leader")
-    draw_counterbore_callout(sheet, land_end + 2.0, elbow2[1] - 1.4)
+    note_x = land_end + 2.0
+    note_y = elbow2[1] - 1.4
+    sheet.diameter_symbol(note_x, note_y)
+    sheet.text(note_x + 5.2, note_y, "1 THRU", size=TEXT_H, anchor="start")
 
 
 def write_svg(path: Path, sheet: Sheet) -> None:

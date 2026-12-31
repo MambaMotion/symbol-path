@@ -1,0 +1,2 @@
+cadquery>=2.8.0
+cairosvg>=2.9.0

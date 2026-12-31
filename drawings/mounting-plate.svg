@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="431.8mm" height="279.4mm"
+     viewBox="0 0 431.8 279.4" role="img"
+     aria-label="Mounting plate orthographic print">
+  <rect x="0" y="0" width="431.8" height="279.4" fill="#ffffff"/>
+  <g id="mounting-plate-sheet">
+    <!-- Views projected from one CadQuery solid. -->
+    <line x1="52.000" y1="122.600" x2="204.400" y2="122.600" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="52.000" y1="21.000" x2="204.400" y2="21.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="52.000" y1="122.600" x2="52.000" y2="21.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="204.400" y1="122.600" x2="204.400" y2="21.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <circle cx="71.050" cy="103.550" r="6.350" fill="none" stroke="#111" stroke-width="0.6" data-line-type="visible" data-feature="hole" />
+    <circle cx="185.350" cy="103.550" r="6.350" fill="none" stroke="#111" stroke-width="0.6" data-line-type="visible" data-feature="hole" />
+    <circle cx="71.050" cy="40.050" r="6.350" fill="none" stroke="#111" stroke-width="0.6" data-line-type="visible" data-feature="hole" />
+    <circle cx="128.200" cy="71.800" r="19.050" fill="none" stroke="#111" stroke-width="0.6" data-line-type="visible" data-feature="hole" />
+    <circle cx="185.350" cy="40.050" r="6.350" fill="none" stroke="#111" stroke-width="0.6" data-line-type="visible" data-feature="hole" />
+    <circle cx="128.200" cy="71.800" r="12.700" fill="none" stroke="#111" stroke-width="0.6" data-line-type="visible" data-feature="hole" />
+    <line x1="52.000" y1="168.600" x2="52.000" y2="194.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="204.400" y1="168.600" x2="204.400" y2="194.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="52.000" y1="194.000" x2="204.400" y2="194.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="52.000" y1="168.600" x2="204.400" y2="168.600" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="77.400" y1="168.600" x2="77.400" y2="194.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.15 1.60" />
+    <line x1="191.700" y1="168.600" x2="191.700" y2="194.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.15 1.60" />
+    <line x1="147.250" y1="168.600" x2="147.250" y2="178.125" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.96 1.60" />
+    <line x1="140.900" y1="178.125" x2="140.900" y2="194.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="7.14 1.60" />
+    <line x1="64.700" y1="168.600" x2="64.700" y2="194.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.15 1.60" />
+    <line x1="179.000" y1="168.600" x2="179.000" y2="194.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.15 1.60" />
+    <line x1="109.150" y1="168.600" x2="109.150" y2="178.125" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.96 1.60" />
+    <line x1="115.500" y1="178.125" x2="115.500" y2="194.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="7.14 1.60" />
+    <line x1="109.150" y1="178.125" x2="147.250" y2="178.125" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="6.34 1.60" />
+    <line x1="250.400" y1="194.000" x2="250.400" y2="168.600" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="352.000" y1="194.000" x2="352.000" y2="168.600" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="352.000" y1="168.600" x2="250.400" y2="168.600" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="352.000" y1="194.000" x2="250.400" y2="194.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="visible" />
+    <line x1="263.100" y1="194.000" x2="263.100" y2="168.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.15 1.60" />
+    <line x1="275.800" y1="194.000" x2="275.800" y2="168.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.15 1.60" />
+    <line x1="326.600" y1="194.000" x2="326.600" y2="168.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.15 1.60" />
+    <line x1="339.300" y1="194.000" x2="339.300" y2="168.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.15 1.60" />
+    <line x1="282.150" y1="178.125" x2="282.150" y2="168.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.96 1.60" />
+    <line x1="320.250" y1="178.125" x2="320.250" y2="168.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.96 1.60" />
+    <line x1="288.500" y1="194.000" x2="288.500" y2="178.125" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="7.14 1.60" />
+    <line x1="313.900" y1="194.000" x2="313.900" y2="178.125" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="7.14 1.60" />
+    <line x1="320.250" y1="178.125" x2="282.150" y2="178.125" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="6.34 1.60" />
+    <line x1="37.000" y1="103.550" x2="80.600" y2="103.550" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="2.03 1.60 3.00 1.60 13.08 1.60 3.00 1.60 16.09" />
+    <line x1="71.050" y1="94.000" x2="71.050" y2="137.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="43.60" />
+    <line x1="37.000" y1="103.550" x2="194.900" y2="103.550" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.65 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.05" />
+    <line x1="185.350" y1="94.000" x2="185.350" y2="113.100" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" />
+    <line x1="61.500" y1="40.050" x2="80.600" y2="40.050" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" />
+    <line x1="71.050" y1="30.500" x2="71.050" y2="49.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" />
+    <line x1="175.800" y1="40.050" x2="194.900" y2="40.050" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" />
+    <line x1="185.350" y1="30.500" x2="185.350" y2="49.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" />
+    <line x1="37.000" y1="71.800" x2="219.400" y2="71.800" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="4.50 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 4.50" />
+    <line x1="128.200" y1="49.550" x2="128.200" y2="137.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.55 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 4.30" />
+    <line x1="71.050" y1="165.400" x2="71.050" y2="197.200" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="4.93 1.60 3.00 1.60 9.54 1.60 3.00 1.60 4.93" />
+    <line x1="128.200" y1="165.400" x2="128.200" y2="197.200" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="4.93 1.60 3.00 1.60 9.54 1.60 3.00 1.60 4.93" />
+    <line x1="185.350" y1="165.400" x2="185.350" y2="197.200" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="4.93 1.60 3.00 1.60 9.54 1.60 3.00 1.60 4.93" />
+    <line x1="269.450" y1="165.400" x2="269.450" y2="197.200" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="4.93 1.60 3.00 1.60 9.54 1.60 3.00 1.60 4.93" />
+    <line x1="301.200" y1="165.400" x2="301.200" y2="197.200" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="4.93 1.60 3.00 1.60 9.54 1.60 3.00 1.60 4.93" />
+    <line x1="332.950" y1="165.400" x2="332.950" y2="197.200" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="4.93 1.60 3.00 1.60 9.54 1.60 3.00 1.60 4.93" />
+    <line x1="52.000" y1="124.100" x2="52.000" y2="137.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="52.000" y1="134.600" x2="57.525" y2="134.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="65.525" y1="134.600" x2="71.050" y2="134.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="52.000,134.600 55.600,134.000 55.600,135.200" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="71.050,134.600 67.450,135.200 67.450,134.000" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="61.525" y="133.300" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3/4</text>
+    <line x1="71.050" y1="134.600" x2="122.950" y2="134.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="133.450" y1="134.600" x2="185.350" y2="134.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="71.050,134.600 74.650,134.000 74.650,135.200" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="185.350,134.600 181.750,135.200 181.750,134.000" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="128.200" y="133.300" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">4 1/2</text>
+    <line x1="52.000" y1="124.100" x2="52.000" y2="145.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="52.000" y1="142.600" x2="86.100" y2="142.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="94.100" y1="142.600" x2="128.200" y2="142.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="52.000,142.600 55.600,142.000 55.600,143.200" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="128.200,142.600 124.600,143.200 124.600,142.000" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="90.100" y="141.300" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3</text>
+    <line x1="52.000" y1="124.100" x2="52.000" y2="153.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="204.400" y1="124.100" x2="204.400" y2="153.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="52.000" y1="150.600" x2="124.200" y2="150.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="132.200" y1="150.600" x2="204.400" y2="150.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="52.000,150.600 55.600,150.000 55.600,151.200" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="204.400,150.600 200.800,151.200 200.800,150.000" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="128.200" y="149.300" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">6</text>
+    <line x1="50.500" y1="122.600" x2="37.000" y2="122.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="40.000" y1="122.600" x2="40.000" y2="117.075" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="40.000" y1="109.075" x2="40.000" y2="103.550" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="40.000,122.600 39.400,119.000 40.600,119.000" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="40.000,103.550 40.600,107.150 39.400,107.150" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="35.400" y="114.275" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3/4</text>
+    <line x1="40.000" y1="103.550" x2="40.000" y2="77.050" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="40.000" y1="66.550" x2="40.000" y2="40.050" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="40.000,103.550 39.400,99.950 40.600,99.950" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="40.000,40.050 40.600,43.650 39.400,43.650" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="34.600" y="73.000" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">2 1/2</text>
+    <line x1="50.500" y1="21.000" x2="29.000" y2="21.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="50.500" y1="122.600" x2="29.000" y2="122.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="32.000" y1="21.000" x2="32.000" y2="67.800" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="32.000" y1="75.800" x2="32.000" y2="122.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="32.000,21.000 32.600,24.600 31.400,24.600" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="32.000,122.600 31.400,119.000 32.600,119.000" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="27.800" y="73.000" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">4</text>
+    <line x1="205.900" y1="122.600" x2="219.400" y2="122.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="216.400" y1="122.600" x2="216.400" y2="101.200" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="216.400" y1="93.200" x2="216.400" y2="71.800" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="216.400,122.600 215.800,119.000 217.000,119.000" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="216.400,71.800 217.000,75.400 215.800,75.400" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="220.800" y="98.400" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">2</text>
+    <line x1="205.900" y1="168.600" x2="219.400" y2="168.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="205.900" y1="194.000" x2="219.400" y2="194.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="216.400" y1="168.600" x2="216.400" y2="177.300" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="216.400" y1="185.300" x2="216.400" y2="194.000" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="216.400,168.600 217.000,172.200 215.800,172.200" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="216.400,194.000 215.800,190.400 217.000,190.400" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="220.400" y="182.500" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">1</text>
+    <line x1="50.500" y1="168.600" x2="37.000" y2="168.600" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="50.500" y1="178.125" x2="37.000" y2="178.125" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="40.000" y1="168.600" x2="40.000" y2="169.363" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="40.000" y1="177.363" x2="40.000" y2="178.125" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="40.000,168.600 40.600,172.200 39.400,172.200" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="40.000,178.125 39.400,174.525 40.600,174.525" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="35.000" y="174.562" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3/8</text>
+    <line x1="190.552" y1="36.408" x2="208.552" y2="24.408" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="leader" />
+    <line x1="208.552" y1="24.408" x2="230.552" y2="24.408" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="leader" />
+    <polygon points="190.552,36.408 193.214,33.912 193.880,34.910" fill="#111" stroke="none" data-line-type="leader" />
+    <text x="210.952" y="22.808" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">4X</text>
+    <circle cx="222.244" cy="21.720" r="1.292" fill="none" stroke="#111" stroke-width="0.3" data-line-type="annotation" />
+    <line x1="221.145" y1="22.818" x2="223.342" y2="20.622" stroke="#111" stroke-width="0.3" data-line-type="annotation" />
+    <text x="226.352" y="22.808" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">1/2</text>
+    <line x1="112.595" y1="60.873" x2="98.595" y2="49.873" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="leader" />
+    <line x1="98.595" y1="49.873" x2="90.595" y2="49.873" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="leader" />
+    <polygon points="112.595,60.873 109.394,59.121 110.135,58.177" fill="#111" stroke="none" data-line-type="leader" />
+    <circle cx="39.887" cy="47.185" r="1.292" fill="none" stroke="#111" stroke-width="0.3" data-line-type="annotation" />
+    <line x1="38.789" y1="48.284" x2="40.985" y2="46.087" stroke="#111" stroke-width="0.3" data-line-type="annotation" />
+    <text x="43.995" y="48.273" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">1 THRU</text>
+    <text x="38.595" y="54.473" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">CBORE</text>
+    <circle cx="55.887" cy="53.385" r="1.292" fill="none" stroke="#111" stroke-width="0.3" data-line-type="annotation" />
+    <line x1="54.789" y1="54.484" x2="56.985" y2="52.287" stroke="#111" stroke-width="0.3" data-line-type="annotation" />
+    <text x="59.995" y="54.473" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">1 1/2 X 3/8 DEEP</text>
+    <line x1="10.000" y1="10.000" x2="421.800" y2="10.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="border" />
+    <line x1="421.800" y1="10.000" x2="421.800" y2="269.400" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="border" />
+    <line x1="421.800" y1="269.400" x2="10.000" y2="269.400" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="border" />
+    <line x1="10.000" y1="269.400" x2="10.000" y2="10.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="border" />
+    <line x1="233.800" y1="207.400" x2="421.800" y2="207.400" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="title-block" />
+    <line x1="233.800" y1="207.400" x2="233.800" y2="269.400" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="title-block" />
+    <line x1="233.800" y1="219.400" x2="421.800" y2="219.400" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="title-block" />
+    <line x1="233.800" y1="231.400" x2="421.800" y2="231.400" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="title-block" />
+    <line x1="233.800" y1="243.400" x2="421.800" y2="243.400" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="title-block" />
+    <line x1="233.800" y1="255.400" x2="421.800" y2="255.400" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="title-block" />
+    <line x1="327.800" y1="207.400" x2="327.800" y2="255.400" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="title-block" />
+    <text x="235.800" y="211.400" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">TITLE</text>
+    <text x="235.800" y="217.000" font-family="DejaVu Sans, sans-serif" font-size="3.30" font-weight="bold" text-anchor="start" fill="#111">MOUNTING PLATE</text>
+    <text x="329.800" y="211.400" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">MATERIAL</text>
+    <text x="329.800" y="217.000" font-family="DejaVu Sans, sans-serif" font-size="3.30" font-weight="bold" text-anchor="start" fill="#111">ASTM A36 STEEL</text>
+    <text x="235.800" y="223.400" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">DRAWING NO.</text>
+    <text x="235.800" y="229.000" font-family="DejaVu Sans, sans-serif" font-size="3.30" font-weight="bold" text-anchor="start" fill="#111">SP-101</text>
+    <text x="329.800" y="223.400" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">SCALE</text>
+    <text x="329.800" y="229.000" font-family="DejaVu Sans, sans-serif" font-size="3.30" font-weight="bold" text-anchor="start" fill="#111">1:1</text>
+    <text x="235.800" y="235.400" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">DRAWN BY</text>
+    <text x="235.800" y="241.000" font-family="DejaVu Sans, sans-serif" font-size="3.30" font-weight="bold" text-anchor="start" fill="#111">SP</text>
+    <text x="329.800" y="235.400" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">DATE</text>
+    <text x="329.800" y="241.000" font-family="DejaVu Sans, sans-serif" font-size="3.30" font-weight="bold" text-anchor="start" fill="#111">2026-12-31</text>
+    <text x="235.800" y="247.400" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">UNITS</text>
+    <text x="235.800" y="253.000" font-family="DejaVu Sans, sans-serif" font-size="3.30" font-weight="bold" text-anchor="start" fill="#111">INCHES</text>
+    <text x="329.800" y="247.400" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">SHEET</text>
+    <text x="329.800" y="253.000" font-family="DejaVu Sans, sans-serif" font-size="3.30" font-weight="bold" text-anchor="start" fill="#111">1 OF 1</text>
+    <text x="235.800" y="259.600" font-family="DejaVu Sans, sans-serif" font-size="2.30" font-weight="normal" text-anchor="start" fill="#111">TOLERANCES</text>
+    <text x="235.800" y="265.800" font-family="DejaVu Sans, sans-serif" font-size="3.10" font-weight="bold" text-anchor="start" fill="#111">UNLESS OTHERWISE SPECIFIED ±1/16</text>
+    <circle cx="203.800" cy="235.400" r="7.200" fill="none" stroke="#111" stroke-width="0.6" data-line-type="projection-symbol" />
+    <circle cx="203.800" cy="235.400" r="3.600" fill="none" stroke="#111" stroke-width="0.6" data-line-type="projection-symbol" />
+    <line x1="215.800" y1="229.600" x2="227.800" y2="227.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="projection-symbol" />
+    <line x1="227.800" y1="227.000" x2="227.800" y2="243.800" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="projection-symbol" />
+    <line x1="227.800" y1="243.800" x2="215.800" y2="241.200" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="projection-symbol" />
+    <line x1="215.800" y1="241.200" x2="215.800" y2="229.600" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="projection-symbol" />
+    <line x1="194.800" y1="235.400" x2="199.000" y2="235.400" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="projection-symbol" />
+    <line x1="228.800" y1="235.400" x2="232.800" y2="235.400" stroke="#111" stroke-width="0.3" stroke-linecap="butt" fill="none" data-line-type="projection-symbol" />
+  </g>
+</svg>

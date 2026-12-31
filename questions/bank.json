@@ -1,0 +1,233 @@
+{
+  "roundSize": 10,
+  "questions": [
+    {
+      "id": "mp-sample-material",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-material",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "What material is the mounting plate made from?",
+      "answer": "ASTM A36 STEEL",
+      "choices": [
+        "ASTM A36 STEEL",
+        "AISI 1020 STEEL",
+        "ALUMINUM 6061",
+        "CAST IRON"
+      ],
+      "explanation": "The MATERIAL field in the title block reads ASTM A36 STEEL."
+    },
+    {
+      "id": "mp-sample-drawing-number",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-identification",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "What is the drawing number of this print?",
+      "answer": "SP-101",
+      "choices": [
+        "SP-101",
+        "SP-110",
+        "A36",
+        "1 OF 1"
+      ],
+      "explanation": "The DRAWING NO. field in the title block is SP-101."
+    },
+    {
+      "id": "mp-sample-title",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-identification",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "What is the title of this part?",
+      "answer": "MOUNTING PLATE",
+      "choices": [
+        "MOUNTING PLATE",
+        "ANGLE BRACKET",
+        "PIPE FLANGE",
+        "LOCATOR BLOCK"
+      ],
+      "explanation": "The TITLE field in the title block reads MOUNTING PLATE."
+    },
+    {
+      "id": "mp-sample-scale-value",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-scale",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "What scale is listed in the title block?",
+      "answer": "1:1",
+      "choices": [
+        "1:1",
+        "1:2",
+        "2:1",
+        "1:4"
+      ],
+      "explanation": "The SCALE field in the title block is 1:1."
+    },
+    {
+      "id": "mp-sample-scale-meaning",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-scale",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "The title block scale is 1:1. What does that scale mean?",
+      "answer": "The drawing is full size.",
+      "choices": [
+        "The drawing is full size.",
+        "The drawing is half size.",
+        "The drawing is twice the size of the part.",
+        "The drawing uses millimeters."
+      ],
+      "explanation": "A scale of 1:1 means the drawing is the same size as the actual part."
+    },
+    {
+      "id": "mp-sample-units",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-identification",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "What units does this drawing use?",
+      "answer": "INCHES",
+      "choices": [
+        "INCHES",
+        "MILLIMETERS",
+        "FEET",
+        "CENTIMETERS"
+      ],
+      "explanation": "The UNITS field in the title block reads INCHES."
+    },
+    {
+      "id": "mp-sample-tolerance",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-tolerances",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "Unless otherwise specified, what is the tolerance on this print?",
+      "answer": "±1/16",
+      "choices": [
+        "±1/16",
+        "±1/8",
+        "±1/32",
+        "±1/4"
+      ],
+      "explanation": "The TOLERANCES note says unless otherwise specified, sizes may vary by ±1/16."
+    },
+    {
+      "id": "mp-sample-sheet",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-identification",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "Which sheet is this print?",
+      "answer": "1 OF 1",
+      "choices": [
+        "1 OF 1",
+        "1 OF 2",
+        "2 OF 2",
+        "1 OF 3"
+      ],
+      "explanation": "The SHEET field in the title block reads 1 OF 1."
+    },
+    {
+      "id": "mp-sample-diameter-symbol",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-diameter",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "What does the ⌀ symbol mean on this print?",
+      "answer": "Diameter",
+      "choices": [
+        "Diameter",
+        "Radius",
+        "Depth",
+        "Counterbore"
+      ],
+      "explanation": "The ⌀ symbol means diameter, the distance across a hole through its center."
+    },
+    {
+      "id": "mp-sample-bolt-diameter",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-diameter",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "What is the diameter of the four corner holes?",
+      "answer": "1/2 inch",
+      "choices": [
+        "1/2 inch",
+        "1/4 inch",
+        "3/4 inch",
+        "1 inch"
+      ],
+      "explanation": "The corner-hole callout reads ⌀1/2, 4 HOLES, so each of those holes is 1/2 inch in diameter."
+    },
+    {
+      "id": "mp-sample-bolt-count",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-count",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "How many holes does the callout ⌀1/2, 4 HOLES specify?",
+      "answer": "4",
+      "choices": [
+        "4",
+        "1",
+        "2",
+        "5"
+      ],
+      "explanation": "The words 4 HOLES mean the print has four holes of that size."
+    },
+    {
+      "id": "mp-sample-center-hole",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-diameter",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "multiple-choice",
+      "prompt": "What is the diameter of the center hole?",
+      "answer": "1 inch",
+      "choices": [
+        "1 inch",
+        "1/2 inch",
+        "3/4 inch",
+        "2 inches"
+      ],
+      "explanation": "The center-hole callout reads ⌀1, so that hole is 1 inch in diameter."
+    }
+  ]
+}

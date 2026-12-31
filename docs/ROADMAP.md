@@ -25,7 +25,7 @@ All open questions from planning are settled and recorded in PRODUCT.md and TECH
 - Tag every line with its line type.
 - Jacob reviews the print. This proves the drawing pipeline before more parts are made.
 
-## Phase 4 — Game shell
+## Phase 4 — Game shell ✅
 - Page layout with the blue-and-white blueprint theme.
 - One mixed stream of questions from all three games, one at a time, with a running score and a Next button that scrolls to the new prompt.
 - Rounds of 10 questions drawn from the bank.

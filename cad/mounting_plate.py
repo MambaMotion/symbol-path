@@ -57,8 +57,11 @@ SHEET_H = 11.0 * 25.4
 MM = 25.4  # millimetres per inch at 1:1
 BORDER = 10.0
 
-THIN = 0.3
-THICK = 0.6
+# Screen rendering weights. Kept at the ASME 2:1 ratio, raised from the
+# 0.3 / 0.6 paper minimums so thin lines stay visible when the ANSI B sheet
+# is scaled to a phone.
+THIN = 0.5
+THICK = 1.0
 HIDDEN_DASH = 6.0
 HIDDEN_GAP = 1.6
 CENTER_LONG = 19.0

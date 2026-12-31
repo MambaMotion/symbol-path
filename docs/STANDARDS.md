@@ -1,6 +1,6 @@
 # Symbol Path — STANDARDS.md
 
-**Status:** Approved. The drawing and weld symbol conventions below follow ASME and AWS standards. SVG rendering values stay provisional until the desktop and phone check on the first drawing (Section 9, item 7).
+**Status:** Approved. The drawing and weld symbol conventions below follow ASME and AWS standards. SVG line weights were raised after the Phase 4 desktop and phone check; dash lengths and gaps stay provisional.
 
 ## 1. Purpose and how to use this doc
 
@@ -36,8 +36,8 @@ Use two line weights. A thick line is twice as wide as a thin line. ASME Y14.2-2
 
 **Rendering units:** In this doc, **1 SVG drawing unit = 1 mm** on the original sheet layout. For example, a landscape letter-size sheet would be 279.4 × 215.9 drawing units. If the build uses a different size, multiply every value by the same number.
 
-- Thin lines: `stroke-width="0.3"`
-- Thick lines: `stroke-width="0.6"`
+- Thin lines: `stroke-width="0.5"`
+- Thick lines: `stroke-width="1.0"`
 
 These are drawing sizes on the screen. They are **not** the units of the part itself (see Section 5).
 
@@ -47,17 +47,17 @@ The line weights and the types of patterns follow ASME Y14.2. **The exact dash, 
 
 | Line | Weight | Dash pattern | Definition (from PRODUCT.md) | SVG rendering |
 |---|---|---|---|---|
-| **Visible** | Thick | Continuous, no dashes | Thick line that defines the shape and shows the outline and edges of an object. | `stroke-width="0.6"`; no dash pattern |
-| **Hidden** | Thin | A series of equal short dashes with small, equal gaps | Thin dashed line that shows features hidden from view. | `stroke-width="0.3"`; `stroke-dasharray="6 1.6"`. The textbook gives about 1/4 in. (6 mm) dashes and 1/16 in. (1.6 mm) gaps. |
-| **Center** | Thin | One long dash, then one short dash, repeating | Thin line of alternating long and short dashes that locates the centers of arcs and circles. | `stroke-width="0.3"`; `stroke-dasharray="19 1.6 3 1.6"`. The textbook gives long dashes of about 3/4 in. (19 mm). |
-| **Dimension** | Thin | Continuous | Thin line that shows the size or location of a feature, with the measurement placed in it. | `stroke-width="0.3"`; no dash pattern. Leave a gap in the middle for the measurement. Add arrowheads (Section 5). |
-| **Extension** | Thin | Continuous | Thin line that extends from the object to show where a dimension starts and ends. | `stroke-width="0.3"`; no dash pattern. See Section 5 for gaps. |
-| **Leader** | Thin | Continuous, usually a slanted straight line, with an arrowhead at one end | Thin line with an arrowhead that calls out a specific feature or note. | `stroke-width="0.3"`; no dash pattern. One filled arrowhead touching the feature. An optional short horizontal part may lead to the text, but it should not underline the text. |
-| **Cutting-plane** | Thick | Equally spaced dashes. ASME Y14.2 also permits long dashes alternating with pairs of short dashes, or lines that show only the ends. The ends turn 90° and have arrows. | Thick line with arrows at its ends that shows where a part is cut to reveal internal features. | `stroke-width="0.6"`; equal dashes, `stroke-dasharray="8 1.6"`. Arrows point in the direction the section is viewed from. |
-| **Section** | Thin | Continuous, evenly spaced parallel lines (hatching) | Thin lines drawn at an angle on the cut surface to identify internal features. | `stroke-width="0.3"`; no dash pattern. Draw at 45°. **3** units apart is the rendering spacing (ASME Y14.2: at least 1.5 mm). |
-| **Long break** | Thin | Continuous straight line with zigzags. Usually drawn in pairs. | Thin line with zigzags used to shorten a long part on the drawing. | `stroke-width="0.3"`; draw as a `<path>`, not with a dash pattern. Rendering zigzag: 2 units wide along the line and 4 units tall. |
-| **Short break** | Thick | Continuous, irregular wavy line that looks freehand | Thick wavy freehand line used to show a short break in a part. | `stroke-width="0.6"`; draw as a wavy `<path>`, not with a dash pattern. |
-| **Phantom** | Thin | One long dash, then two short dashes, repeating | Thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details. | `stroke-width="0.3"`; `stroke-dasharray="25 1.6 6 1.6 6 1.6"`. The textbook gives long dashes of 3/4–1 1/2 in. (19–37 mm), short dashes of about 1/4 in. (6 mm), and gaps of 1/16 in. (1.6 mm). |
+| **Visible** | Thick | Continuous, no dashes | Thick line that defines the shape and shows the outline and edges of an object. | `stroke-width="1.0"`; no dash pattern |
+| **Hidden** | Thin | A series of equal short dashes with small, equal gaps | Thin dashed line that shows features hidden from view. | `stroke-width="0.5"`; `stroke-dasharray="6 1.6"`. The textbook gives about 1/4 in. (6 mm) dashes and 1/16 in. (1.6 mm) gaps. |
+| **Center** | Thin | One long dash, then one short dash, repeating | Thin line of alternating long and short dashes that locates the centers of arcs and circles. | `stroke-width="0.5"`; `stroke-dasharray="19 1.6 3 1.6"`. The textbook gives long dashes of about 3/4 in. (19 mm). |
+| **Dimension** | Thin | Continuous | Thin line that shows the size or location of a feature, with the measurement placed in it. | `stroke-width="0.5"`; no dash pattern. Leave a gap in the middle for the measurement. Add arrowheads (Section 5). |
+| **Extension** | Thin | Continuous | Thin line that extends from the object to show where a dimension starts and ends. | `stroke-width="0.5"`; no dash pattern. See Section 5 for gaps. |
+| **Leader** | Thin | Continuous, usually a slanted straight line, with an arrowhead at one end | Thin line with an arrowhead that calls out a specific feature or note. | `stroke-width="0.5"`; no dash pattern. One filled arrowhead touching the feature. An optional short horizontal part may lead to the text, but it should not underline the text. |
+| **Cutting-plane** | Thick | Equally spaced dashes. ASME Y14.2 also permits long dashes alternating with pairs of short dashes, or lines that show only the ends. The ends turn 90° and have arrows. | Thick line with arrows at its ends that shows where a part is cut to reveal internal features. | `stroke-width="1.0"`; equal dashes, `stroke-dasharray="8 1.6"`. Arrows point in the direction the section is viewed from. |
+| **Section** | Thin | Continuous, evenly spaced parallel lines (hatching) | Thin lines drawn at an angle on the cut surface to identify internal features. | `stroke-width="0.5"`; no dash pattern. Draw at 45°. **3** units apart is the rendering spacing (ASME Y14.2: at least 1.5 mm). |
+| **Long break** | Thin | Continuous straight line with zigzags. Usually drawn in pairs. | Thin line with zigzags used to shorten a long part on the drawing. | `stroke-width="0.5"`; draw as a `<path>`, not with a dash pattern. Rendering zigzag: 2 units wide along the line and 4 units tall. |
+| **Short break** | Thick | Continuous, irregular wavy line that looks freehand | Thick wavy freehand line used to show a short break in a part. | `stroke-width="1.0"`; draw as a wavy `<path>`, not with a dash pattern. |
+| **Phantom** | Thin | One long dash, then two short dashes, repeating | Thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details. | `stroke-width="0.5"`; `stroke-dasharray="25 1.6 6 1.6 6 1.6"`. The textbook gives long dashes of 3/4–1 1/2 in. (19–37 mm), short dashes of about 1/4 in. (6 mm), and gaps of 1/16 in. (1.6 mm). |
 
 ### Notes on drawing the lines
 
@@ -359,7 +359,7 @@ No tags are needed for the tail or the number of welds.
 - [x] **4. Cutting-plane form:** Decided: use equally spaced thick dashes, one of the three forms permitted by ASME Y14.2, chosen for the game because it is easy to tell apart from phantom lines.
 - [x] **5. Dashed-line details:** Decided: per ASME Y14.2, hidden lines start and end with touching dashes at the lines they meet (with the exceptions in Section 2), and center and phantom lines start and end with long dashes.
 - [x] **6. Section lines:** Decided: per ASME Y14.2 and Y14.3, use general-purpose 45° section lining and reverse the direction for neighboring parts.
-- [ ] **7. Proposed SVG values:** Testing step, not a decision: check the first Mounting Plate drawing on a desktop and a phone before changing any line weights, dash lengths, or gaps. Jacob will request changes then if needed.
+- [x] **7. Proposed SVG values:** Checked on desktop and phone in Phase 4. At phone width the ANSI B sheet made the 0.3 / 0.6 lines faint, so the screen weights were raised to thin `0.5` and thick `1.0`, keeping the 2:1 ratio. Dash lengths and gaps were left unchanged. The game also fills the width and offers pinch-zoom and a tap-to-enlarge view.
 - [x] **8. Line precedence:** Decided: per ASME Y14.3, visible lines win over hidden and center lines, hidden lines win over center lines, and cutting-plane lines win over center lines; avoid other overlaps, which the standard does not rank.
 
 ### Views

@@ -192,9 +192,10 @@ A hole callout is usually a **leader**. Its arrowhead touches the hole, and the 
 
 - **⌀ means diameter.** The diameter is the distance across a circle through its center. The symbol goes **before** the number. Example: `⌀1/2` means a hole with a diameter of 1/2 inch.
 - **Decided (ASME Y14.5):** Put the diameter symbol immediately before every diameter value. Older prints may write the word or abbreviation after the number, such as `1 1/4 DIA.` Do not use that older form in the game.
-- **Hole count — decided (ASME Y14.5):** A number followed by **X** before the diameter gives the number of identical holes. `4X ⌀1/2` means **four holes, each with a diameter of 1/2 inch**. Write no space between the count and the X, and put one space between the X and the diameter symbol.
+- **Hole count — decided (Jacob):** This is a deliberate exception to ASME Y14.5's `nX` form, matching the textbook. Write the diameter first, then the count in words after it. `⌀1/2, 4 HOLES` means **four holes, each with a diameter of 1/2 inch**.
 - Use this form for all repeated holes.
-- A callout with no count, such as `⌀1/2`, refers to the hole its leader points to.
+- A single hole keeps no count, for example `⌀1/2`. A callout with no count refers to the hole its leader points to.
+- **Through holes — decided (Jacob):** A hole with no depth given goes through the part. Write through holes without `THRU`, such as `⌀1` and `⌀1/2, 4 HOLES`.
 - The count and diameter in a callout must match the 3D model.
 - **Diameter character (decided):** The ASME symbol is a circle crossed by a slanted line. Write it as **⌀** (Unicode U+2300, the diameter sign), which is the character chosen for the build; ASME does not specify a Unicode character. The letter **Ø** looks similar but is a different character. Check that ⌀ displays correctly in all supported browsers.
 
@@ -373,7 +374,7 @@ No tags are needed for the tail or the number of welds.
 - [x] **13. Extension line gaps:** Decided: per ASME Y14.5, start extension lines with a short visible gap and extend them past the outer dimension line, with at least 10 mm before the first dimension and 6 mm between parallel dimensions; the exact gap and overhang are rendering values (Section 5).
 - [x] **14. Arrowheads and dimension text:** Decided: arrowheads are approximately 3:1 per ASME Y14.2, and dimension text is read from the bottom of the sheet per ASME Y14.5.
 - [x] **15. Center lines used as extension lines:** Decided: per ASME Y14.2, a center line may extend out for dimensioning; the game keeps that continuous line tagged as a center line, and per ASME Y14.5 it never serves as a dimension line.
-- [x] **16. Hole counts:** Decided: per ASME Y14.5, write repeated holes as the count and X followed by a space and the size, such as `4X ⌀1/2`.
+- [x] **16. Hole counts:** Decided (Jacob): as a deliberate exception to ASME Y14.5's `nX` form, matching the textbook, write repeated holes with the diameter first and the count in words after it, such as `⌀1/2, 4 HOLES`. A single hole keeps no count, such as `⌀1/2`.
 - [x] **17. Diameter symbol:** Decided: per ASME Y14.5, the diameter symbol goes immediately before the value, as in `⌀1/2`; the build uses the ⌀ character.
 
 ### Title block

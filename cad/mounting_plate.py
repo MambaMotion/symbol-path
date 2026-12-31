@@ -858,7 +858,7 @@ def annotate(sheet: Sheet) -> None:
     note_x = land_end + 2.0
     note_y = elbow2[1] - 1.4
     sheet.diameter_symbol(note_x, note_y)
-    sheet.text(note_x + 5.2, note_y, "1 THRU", size=TEXT_H, anchor="start")
+    sheet.text(note_x + 5.2, note_y, "1", size=TEXT_H, anchor="start")
 
 
 def write_svg(path: Path, sheet: Sheet) -> None:

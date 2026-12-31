@@ -116,7 +116,7 @@
     <polygon points="155.413,65.838 158.860,64.636 159.063,65.819" fill="#111" stroke="none" data-line-type="leader" />
     <circle cx="259.692" cy="47.350" r="1.292" fill="none" stroke="#111" stroke-width="0.3" data-line-type="annotation" />
     <line x1="258.594" y1="48.448" x2="260.790" y2="46.252" stroke="#111" stroke-width="0.3" data-line-type="annotation" />
-    <text x="263.600" y="48.438" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">1 THRU</text>
+    <text x="263.600" y="48.438" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">1</text>
     <line x1="10.000" y1="10.000" x2="421.800" y2="10.000" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="border" />
     <line x1="421.800" y1="10.000" x2="421.800" y2="269.400" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="border" />
     <line x1="421.800" y1="269.400" x2="10.000" y2="269.400" stroke="#111" stroke-width="0.6" stroke-linecap="butt" fill="none" data-line-type="border" />

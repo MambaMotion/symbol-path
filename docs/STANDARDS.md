@@ -195,6 +195,7 @@ A hole callout is usually a **leader**. Its arrowhead touches the hole, and the 
 - **Hole count — decided (Jacob):** This is a deliberate exception to ASME Y14.5's `nX` form, matching the textbook. Write the diameter first, then the count in words after it. `⌀1/2, 4 HOLES` means **four holes, each with a diameter of 1/2 inch**.
 - Use this form for all repeated holes.
 - A single hole keeps no count, for example `⌀1/2`. A callout with no count refers to the hole its leader points to.
+- **Through holes — decided (Jacob):** A hole with no depth given goes through the part. Write through holes without `THRU`, such as `⌀1` and `⌀1/2, 4 HOLES`.
 - The count and diameter in a callout must match the 3D model.
 - **Diameter character (decided):** The ASME symbol is a circle crossed by a slanted line. Write it as **⌀** (Unicode U+2300, the diameter sign), which is the character chosen for the build; ASME does not specify a Unicode character. The letter **Ø** looks similar but is a different character. Check that ⌀ displays correctly in all supported browsers.
 

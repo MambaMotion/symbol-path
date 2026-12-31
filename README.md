@@ -17,7 +17,8 @@ symbol-path/
 ├── docs/               Planning documents
 │   ├── PRODUCT.md
 │   ├── TECHNICAL.md
-│   └── ROADMAP.md
+│   ├── ROADMAP.md
+│   └── STANDARDS.md
 ├── .nojekyll           Tells GitHub Pages to serve files as they are
 └── README.md           This file
 ```
@@ -55,3 +56,4 @@ The agreed plans are in `docs/` and were copied in unchanged:
 - `docs/PRODUCT.md` — what the game is and how students use it
 - `docs/TECHNICAL.md` — how the site, drawings, and hosting work
 - `docs/ROADMAP.md` — the build order from setup to launch
+- `docs/STANDARDS.md` — the approved standards reference for drawings, weld symbols, and question tags

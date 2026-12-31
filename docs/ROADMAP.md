@@ -5,12 +5,12 @@ High-level build order from idea to launch. Each phase builds on the one before 
 ## Phase 0 — Finish open decisions ✅
 All open questions from planning are settled and recorded in PRODUCT.md and TECHNICAL.md.
 
-## Phase 1 — Project setup
+## Phase 1 — Project setup ✅
 - Create a GitHub account (if needed) and a repository for Symbol Path, with a step-by-step walkthrough for Jacob.
 - Set up the folder structure for the game, the drawings, and the CAD models.
 - Turn on GitHub Pages and publish a placeholder page to confirm the link works.
 
-## Phase 2 — Standards reference
+## Phase 2 — Standards reference ✅
 - Write down the exact conventions the game will follow: line types, thick and thin weights, dash patterns, third-angle view layout, and title block fields (from the Goodheart-Willcox textbook conventions).
 - Write down the AWS A2.4 weld symbol elements Game 3 will cover.
 - Finalize the definitions for every line in the alphabet of lines.

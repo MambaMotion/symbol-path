@@ -129,8 +129,11 @@ h1 {
 
 .drawing-frame svg {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: min(62vh, 38rem);
+  margin: 0 auto;
 }
 
 .drawing-frame.is-clickable svg,

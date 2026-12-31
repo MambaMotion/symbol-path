@@ -402,8 +402,8 @@
     } else {
       var width = Number(el.getAttribute("stroke-width") || "1");
       halo.setAttribute("stroke", "#f0b429");
-      halo.setAttribute("stroke-width", String(width + 2.2));
-      halo.setAttribute("opacity", "0.5");
+      halo.setAttribute("stroke-width", String(width + 2.8));
+      halo.setAttribute("opacity", "0.62");
       halo.setAttribute("fill", "none");
     }
     el.parentNode.insertBefore(halo, el);
@@ -572,7 +572,7 @@
     updateHud();
     renderChoices(question);
     return showDrawing(question).then(function () {
-      els.prompt.scrollIntoView({ behavior: "smooth", block: "start" });
+      els.drawingHost.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
@@ -604,7 +604,7 @@
     }
     updateHud();
     els.nextButton.hidden = false;
-    els.nextButton.focus();
+    els.nextButton.focus({ preventScroll: true });
   }
 
   function answerQuestion(choice, button) {

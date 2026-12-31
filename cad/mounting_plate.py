@@ -744,10 +744,17 @@ def annotate(sheet: Sheet) -> None:
         right = cx + radius + CENTER_EXT
         top = cy - radius - CENTER_EXT
         bot = cy + radius + CENTER_EXT
-        if _almost(x, BOLT_EDGE) or _almost(x, CENTER_X):
-            # Vertical center line continues down to the width-location dimensions.
-            bot = dim_below_1 + EXT_OVER if _almost(y, BOLT_EDGE) or _almost(y, CENTER_Y) else bot
+        right_bolt_x = BOLT_EDGE + BOLT_PITCH_X
+        back_bolt_y = BOLT_EDGE + BOLT_PITCH_Y
+        # Vertical center lines continue down to the width dimension that uses them.
+        if _almost(y, BOLT_EDGE) and (_almost(x, BOLT_EDGE) or _almost(x, right_bolt_x)):
+            bot = dim_below_1 + EXT_OVER
+        if _almost(x, CENTER_X) and _almost(y, CENTER_Y):
+            bot = dim_below_2 + EXT_OVER
+        # Horizontal center lines continue left to the depth dimension that uses them.
         if _almost(y, BOLT_EDGE) or _almost(y, CENTER_Y):
+            left = dim_left_1 - EXT_OVER
+        if _almost(x, BOLT_EDGE) and _almost(y, back_bolt_y):
             left = dim_left_1 - EXT_OVER
         if _almost(x, CENTER_X):
             right = dim_right_1 + EXT_OVER

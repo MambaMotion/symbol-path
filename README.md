@@ -27,7 +27,7 @@ symbol-path/
 
 Open `index.html` through a local static server or the GitHub Pages link. A round draws 10 questions from `questions/bank.json`. Score and missed questions stay in memory only and are gone when the page closes.
 
-The current question bank is a sample set about the Mounting Plate print. Those questions are marked `"status": "sample"` for review.
+The current question bank is a sample set about the Mounting Plate print, including Game 1 click-a-line questions. Those questions are marked `"status": "sample"` for review. Each question opens the print on the area it asks about.
 
 ## Hosting on GitHub Pages
 

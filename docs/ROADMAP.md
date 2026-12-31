@@ -35,6 +35,7 @@ All open questions from planning are settled and recorded in PRODUCT.md and TECH
 - Works on desktop and phone.
 
 ## Phase 5 — Game 1: "Find the Line"
+In progress on the Mounting Plate. Sample click-line questions are in the bank for Jacob to review. Each question opens on the part of the print it asks about, with Show full sheet if the rest of the drawing is needed.
 - Build and test on the Mounting Plate print first.
 - Single-line highlight in place: bright amber with a soft halo, keeping the line's own weight and dash pattern.
 - Nearest-line hit detection along the full length, for mouse and touch.

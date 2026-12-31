@@ -18,7 +18,8 @@
         "ALUMINUM 6061",
         "CAST IRON"
       ],
-      "explanation": "The MATERIAL field in the title block reads ASTM A36 STEEL."
+      "explanation": "The MATERIAL field in the title block reads ASTM A36 STEEL.",
+      "focus": "title-block"
     },
     {
       "id": "mp-sample-drawing-number",
@@ -37,7 +38,8 @@
         "A36",
         "1 OF 1"
       ],
-      "explanation": "The DRAWING NO. field in the title block is SP-101."
+      "explanation": "The DRAWING NO. field in the title block is SP-101.",
+      "focus": "title-block"
     },
     {
       "id": "mp-sample-title",
@@ -56,7 +58,8 @@
         "PIPE FLANGE",
         "LOCATOR BLOCK"
       ],
-      "explanation": "The TITLE field in the title block reads MOUNTING PLATE."
+      "explanation": "The TITLE field in the title block reads MOUNTING PLATE.",
+      "focus": "title-block"
     },
     {
       "id": "mp-sample-scale-value",
@@ -75,7 +78,8 @@
         "2:1",
         "1:4"
       ],
-      "explanation": "The SCALE field in the title block is 1:1."
+      "explanation": "The SCALE field in the title block is 1:1.",
+      "focus": "title-block"
     },
     {
       "id": "mp-sample-scale-meaning",
@@ -94,7 +98,8 @@
         "The drawing is twice the size of the part.",
         "The drawing uses millimeters."
       ],
-      "explanation": "A scale of 1:1 means the drawing is the same size as the actual part."
+      "explanation": "A scale of 1:1 means the drawing is the same size as the actual part.",
+      "focus": "title-block"
     },
     {
       "id": "mp-sample-units",
@@ -113,7 +118,8 @@
         "FEET",
         "CENTIMETERS"
       ],
-      "explanation": "The UNITS field in the title block reads INCHES."
+      "explanation": "The UNITS field in the title block reads INCHES.",
+      "focus": "title-block"
     },
     {
       "id": "mp-sample-tolerance",
@@ -132,7 +138,8 @@
         "±1/32",
         "±1/4"
       ],
-      "explanation": "The TOLERANCES note says unless otherwise specified, sizes may vary by ±1/16."
+      "explanation": "The TOLERANCES note says unless otherwise specified, sizes may vary by ±1/16.",
+      "focus": "title-block"
     },
     {
       "id": "mp-sample-sheet",
@@ -151,7 +158,8 @@
         "2 OF 2",
         "1 OF 3"
       ],
-      "explanation": "The SHEET field in the title block reads 1 OF 1."
+      "explanation": "The SHEET field in the title block reads 1 OF 1.",
+      "focus": "title-block"
     },
     {
       "id": "mp-sample-diameter-symbol",
@@ -170,7 +178,8 @@
         "Depth",
         "Counterbore"
       ],
-      "explanation": "The ⌀ symbol means diameter, the distance across a hole through its center."
+      "explanation": "The ⌀ symbol means diameter, the distance across a hole through its center.",
+      "focus": "hole-callouts"
     },
     {
       "id": "mp-sample-bolt-diameter",
@@ -189,7 +198,8 @@
         "3/4 inch",
         "1 inch"
       ],
-      "explanation": "The corner-hole callout reads ⌀1/2, 4 HOLES, so each of those holes is 1/2 inch in diameter."
+      "explanation": "The corner-hole callout reads ⌀1/2, 4 HOLES, so each of those holes is 1/2 inch in diameter.",
+      "focus": "hole-callouts"
     },
     {
       "id": "mp-sample-bolt-count",
@@ -208,7 +218,8 @@
         "2",
         "5"
       ],
-      "explanation": "The words 4 HOLES mean the print has four holes of that size."
+      "explanation": "The words 4 HOLES mean the print has four holes of that size.",
+      "focus": "hole-callouts"
     },
     {
       "id": "mp-sample-center-hole",
@@ -227,7 +238,128 @@
         "3/4 inch",
         "2 inches"
       ],
-      "explanation": "The center-hole callout reads ⌀1, so that hole is 1 inch in diameter."
+      "explanation": "The center-hole callout reads ⌀1, so that hole is 1 inch in diameter.",
+      "focus": "hole-callouts"
+    },
+    {
+      "id": "mp-sample-click-visible",
+      "status": "sample",
+      "game": 1,
+      "topic": "visible-lines",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "visible",
+      "prompt": "Click a visible line on this print.",
+      "answer": "A visible line",
+      "explanation": "A visible line is a thick line that defines the shape and shows the outline and edges of an object."
+    },
+    {
+      "id": "mp-sample-click-visible-front",
+      "status": "sample",
+      "game": 1,
+      "topic": "visible-lines",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "visible",
+      "prompt": "Find a visible line and click it.",
+      "answer": "A visible line",
+      "explanation": "Visible lines are the thick outlines of the plate and the edges you can see in each view."
+    },
+    {
+      "id": "mp-sample-click-hidden",
+      "status": "sample",
+      "game": 1,
+      "topic": "hidden-lines",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "hidden",
+      "prompt": "Click a hidden line on this print.",
+      "answer": "A hidden line",
+      "explanation": "A hidden line is a thin dashed line that shows features hidden from view."
+    },
+    {
+      "id": "mp-sample-click-hidden-hole",
+      "status": "sample",
+      "game": 1,
+      "topic": "hidden-lines",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "hidden",
+      "prompt": "Find a hidden line that shows a hole and click it.",
+      "answer": "A hidden line",
+      "explanation": "The thin dashed lines in the front and side views show the holes that are hidden from those views."
+    },
+    {
+      "id": "mp-sample-click-center",
+      "status": "sample",
+      "game": 1,
+      "topic": "center-lines",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "center",
+      "prompt": "Click a center line on this print.",
+      "answer": "A center line",
+      "explanation": "A center line is a thin line of alternating long and short dashes that locates the centers of arcs and circles."
+    },
+    {
+      "id": "mp-sample-click-dimension",
+      "status": "sample",
+      "game": 1,
+      "topic": "dimension-lines",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "dimension",
+      "prompt": "Click a dimension line on this print.",
+      "answer": "A dimension line",
+      "explanation": "A dimension line is a thin line that shows the size or location of a feature, with the measurement placed in it."
+    },
+    {
+      "id": "mp-sample-click-dimension-size",
+      "status": "sample",
+      "game": 1,
+      "topic": "dimension-lines",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "dimension",
+      "prompt": "Find a dimension line and click it.",
+      "answer": "A dimension line",
+      "explanation": "Dimension lines are the thin lines with arrowheads that carry the size of a feature."
+    },
+    {
+      "id": "mp-sample-click-extension",
+      "status": "sample",
+      "game": 1,
+      "topic": "extension-lines",
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "extension",
+      "prompt": "Click an extension line on this print.",
+      "answer": "An extension line",
+      "explanation": "An extension line is a thin line that extends from the object to show where a dimension starts and ends."
     }
   ]
 }

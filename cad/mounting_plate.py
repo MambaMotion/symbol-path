@@ -618,16 +618,21 @@ def draw_dimension(
     x2: float,
     y2: float,
     label: str,
+    *,
+    text_shift: float = 0.0,
 ) -> None:
     """Horizontal or vertical dimension with a gap for the measurement.
 
     Text stays horizontal. On a vertical dimension the text is centered on
     the dimension line, so neighboring dimension lines must leave room for it.
+    text_shift moves the label along the dimension when the midpoint would
+    land on another line. The text stays between the arrowheads.
     """
     dx, dy = x2 - x1, y2 - y1
     length = math.hypot(dx, dy)
     ux, uy = dx / length, dy / length
-    mx, my = (x1 + x2) / 2.0, (y1 + y2) / 2.0
+    mx = (x1 + x2) / 2.0 + ux * text_shift
+    my = (y1 + y2) / 2.0 + uy * text_shift
     vertical = abs(dy) >= abs(dx)
     # Horizontal text needs a gap as wide as the label. Vertical text needs a
     # gap only as tall as the letters.
@@ -849,7 +854,17 @@ def annotate(sheet: Sheet) -> None:
     _, y_back_hole = top_model(0.0, BOLT_EDGE + BOLT_PITCH_Y)
     draw_extension(sheet, part_left - EXT_GAP, top_bottom, dim_left_1 - EXT_OVER, top_bottom)
     draw_dimension(sheet, dim_left_1, top_bottom, dim_left_1, y_front_hole, "3/4")
-    draw_dimension(sheet, dim_left_1, y_front_hole, dim_left_1, y_back_hole, "2 1/2")
+    # The midpoint of this span lies on the center hole's horizontal center
+    # line, so the text is shifted toward the back hole and stays clear of it.
+    draw_dimension(
+        sheet,
+        dim_left_1,
+        y_front_hole,
+        dim_left_1,
+        y_back_hole,
+        "2 1/2",
+        text_shift=8.0,
+    )
     draw_extension(sheet, part_left - EXT_GAP, top_top, dim_left_2 - EXT_OVER, top_top)
     draw_extension(sheet, part_left - EXT_GAP, top_bottom, dim_left_2 - EXT_OVER, top_bottom)
     draw_dimension(sheet, dim_left_2, top_top, dim_left_2, top_bottom, "4")
@@ -867,17 +882,16 @@ def annotate(sheet: Sheet) -> None:
     # Counterbore depth is given once, in the hole callout.
 
     # --- Hole callouts on the top view ---
-    # 4X 1/2 holes: leader to the upper-right bolt hole, radial.
+    # Repeated holes: diameter first, then the count in words.
     hx, hy = top_model(BOLT_EDGE + BOLT_PITCH_X, BOLT_EDGE + BOLT_PITCH_Y)
     hole_r = (BOLT_DIA / 2.0) * MM
     angle = math.radians(-35)
     tip = (hx + hole_r * math.cos(angle), hy + hole_r * math.sin(angle))
     elbow = (tip[0] + 18.0, tip[1] - 12.0)
-    draw_leader(sheet, tip, elbow, 22.0)
-    sheet.text(elbow[0] + 2.4, elbow[1] - 1.6, "4X", size=TEXT_H, anchor="start")
-    sym_x = elbow[0] + 12.4
+    draw_leader(sheet, tip, elbow, 8.0)
+    sym_x = elbow[0] + 10.0
     sheet.diameter_symbol(sym_x, elbow[1] - 1.6)
-    sheet.text(sym_x + 5.4, elbow[1] - 1.6, "1/2", size=TEXT_H, anchor="start")
+    sheet.text(sym_x + 5.2, elbow[1] - 1.6, "1/2, 4 HOLES", size=TEXT_H, anchor="start")
 
     # Center hole and counterbore. The note sits in the open area to the
     # right of the top view, and the leader leaves the counterbore radially.

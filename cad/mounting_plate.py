@@ -77,7 +77,7 @@ TEXT_H = 3.4
 CENTER_EXT = 3.2  # about 1/8 in past a hole or the part
 
 # View placement, SVG coordinates (Y down).
-FRONT_LEFT = 52.0
+FRONT_LEFT = 68.0
 FRONT_BOTTOM = 194.0
 VIEW_GAP = 46.0
 
@@ -618,24 +618,66 @@ def draw_dimension(
     x2: float,
     y2: float,
     label: str,
-    *,
-    text_offset: tuple[float, float] = (0.0, 0.0),
 ) -> None:
-    """Horizontal or vertical dimension with a gap for the measurement."""
+    """Horizontal or vertical dimension with a gap for the measurement.
+
+    Text stays horizontal. On a vertical dimension the text is centered on
+    the dimension line, so neighboring dimension lines must leave room for it.
+    """
     dx, dy = x2 - x1, y2 - y1
     length = math.hypot(dx, dy)
     ux, uy = dx / length, dy / length
     mx, my = (x1 + x2) / 2.0, (y1 + y2) / 2.0
-    gap = max(8.0, len(label) * 2.1)
-    # Leave a gap in the middle for the measurement.
+    vertical = abs(dy) >= abs(dx)
+    # Horizontal text needs a gap as wide as the label. Vertical text needs a
+    # gap only as tall as the letters.
+    gap = (TEXT_H + 2.2) if vertical else max(8.0, len(label) * 2.15)
     gx, gy = ux * gap / 2.0, uy * gap / 2.0
     sheet.line(x1, y1, mx - gx, my - gy, "dimension")
     sheet.line(mx + gx, my + gy, x2, y2, "dimension")
     sheet.polygon(arrowhead((x1, y1), (-ux, -uy)), "dimension")
     sheet.polygon(arrowhead((x2, y2), (ux, uy)), "dimension")
-    tx = mx + text_offset[0]
-    ty = my + text_offset[1]
-    sheet.text(tx, ty, label)
+    sheet.text(mx, my + TEXT_H * 0.35, label)
+
+
+def draw_counterbore_symbol(sheet: Sheet, x: float, y: float, size: float = TEXT_H) -> float:
+    """ASME counterbore symbol. Returns the width used."""
+    w = size * 0.72
+    h = size * 0.55
+    top = y - h
+    sheet.line(x, top, x, y, "annotation")
+    sheet.line(x, y, x + w, y, "annotation")
+    sheet.line(x + w, y, x + w, top, "annotation")
+    return w + 0.5
+
+
+def draw_depth_symbol(sheet: Sheet, x: float, y: float, size: float = TEXT_H) -> float:
+    """ASME depth symbol: a downward arrow. Returns the width used."""
+    w = size * 0.62
+    top = y - size * 0.78
+    mid = x + w / 2.0
+    sheet.line(mid, top, mid, y - size * 0.22, "annotation")
+    sheet.polygon(
+        [(mid, y), (x, y - size * 0.32), (x + w, y - size * 0.32)],
+        "annotation",
+    )
+    return w + 0.35
+
+
+def draw_counterbore_callout(sheet: Sheet, x: float, y: float) -> None:
+    """Y14.5 counterbore note: diameter, THRU, counterbore, and depth."""
+    cursor = x
+    cursor += sheet.diameter_symbol(cursor, y)
+    sheet.text(cursor, y, "1 THRU", size=TEXT_H, anchor="start")
+    cursor = x
+    y2 = y + 4.8
+    cursor += draw_counterbore_symbol(sheet, cursor, y2)
+    cursor += sheet.diameter_symbol(cursor, y2)
+    sheet.text(cursor, y2, "1 1/2", size=TEXT_H, anchor="start")
+    # Space before the depth symbol; no space between that symbol and 3/8.
+    cursor += 13.0
+    cursor += draw_depth_symbol(sheet, cursor, y2)
+    sheet.text(cursor, y2, "3/8", size=TEXT_H, anchor="start")
 
 
 def draw_leader(
@@ -695,23 +737,28 @@ def draw_border_and_title(sheet: Sheet) -> None:
     )
 
     # Third-angle projection symbol, left of the title block.
-    draw_projection_symbol(sheet, tb_x - 38.0, tb_y + 18.0)
+    draw_projection_symbol(sheet, tb_x - 48.0, tb_y + 18.0)
 
 
 def draw_projection_symbol(sheet: Sheet, x: float, y: float) -> None:
-    """Third-angle symbol: circle views on the left, trapezoid on the right."""
-    # Front view of the frustum: two circles.
-    sheet.circle(x + 8.0, y + 10.0, 7.2, "projection-symbol", thick=True)
-    sheet.circle(x + 8.0, y + 10.0, 3.6, "projection-symbol", thick=True)
-    # Right-side view of the frustum: trapezoid, small end toward the circles.
-    left = x + 20.0
-    right = x + 32.0
-    sheet.line(left, y + 4.2, right, y + 1.6, "projection-symbol", thick=True)
-    sheet.line(right, y + 1.6, right, y + 18.4, "projection-symbol", thick=True)
-    sheet.line(right, y + 18.4, left, y + 15.8, "projection-symbol", thick=True)
-    sheet.line(left, y + 15.8, left, y + 4.2, "projection-symbol", thick=True)
-    sheet.line(x - 1.0, y + 10.0, x + 3.2, y + 10.0, "projection-symbol")
-    sheet.line(x + 33.0, y + 10.0, x + 37.0, y + 10.0, "projection-symbol")
+    """Third-angle symbol: truncated cone on the left, circles on the right.
+
+    ASME Y14.3 / ISO 128 identify third angle by the taper: the small end of
+    the cone points toward the concentric circles. The cone is drawn on the
+    left here, which is one of the orientations the standard allows.
+    """
+    # Side view of the frustum. Wide end on the left, small end toward the circles.
+    wide = x
+    narrow = x + 12.0
+    sheet.line(wide, y + 1.6, narrow, y + 4.2, "projection-symbol", thick=True)
+    sheet.line(wide, y + 1.6, wide, y + 18.4, "projection-symbol", thick=True)
+    sheet.line(wide, y + 18.4, narrow, y + 15.8, "projection-symbol", thick=True)
+    sheet.line(narrow, y + 4.2, narrow, y + 15.8, "projection-symbol", thick=True)
+    # End view of the frustum, seen from the small end.
+    sheet.circle(x + 24.0, y + 10.0, 7.2, "projection-symbol", thick=True)
+    sheet.circle(x + 24.0, y + 10.0, 3.6, "projection-symbol", thick=True)
+    sheet.line(x + 13.2, y + 10.0, x + 15.6, y + 10.0, "projection-symbol")
+    sheet.line(x + 32.4, y + 10.0, x + 35.0, y + 10.0, "projection-symbol")
 
 
 def annotate(sheet: Sheet) -> None:
@@ -726,8 +773,10 @@ def annotate(sheet: Sheet) -> None:
     # Extend the locating center lines out to the dimensions that use them.
     dim_below_1 = top_bottom + DIM_FIRST
     dim_below_2 = dim_below_1 + DIM_STEP
-    dim_left_1 = FRONT_LEFT - DIM_FIRST
-    dim_left_2 = dim_left_1 - DIM_STEP
+    # Smaller depth dimensions sit closer to the part. The outer line is far
+    # enough away that the horizontal "2 1/2" text cannot reach it.
+    dim_left_1 = FRONT_LEFT - 14.0
+    dim_left_2 = dim_left_1 - 16.0
     dim_right_1 = FRONT_LEFT + WIDTH * MM + DIM_FIRST
 
     for x, y in hole_centers:
@@ -783,60 +832,39 @@ def annotate(sheet: Sheet) -> None:
 
     # 3/4 from the left edge to the first hole column.
     draw_extension(sheet, part_left, top_bottom + EXT_GAP, part_left, dim_below_1 + EXT_OVER)
-    draw_dimension(sheet, part_left, dim_below_1, x_left_hole, dim_below_1, "3/4", text_offset=(0.0, -1.3))
-    # 4 1/2 between hole columns.
-    draw_dimension(
-        sheet, x_left_hole, dim_below_1, x_right_hole, dim_below_1, "4 1/2", text_offset=(0.0, -1.3)
-    )
+    draw_dimension(sheet, part_left, dim_below_1, x_left_hole, dim_below_1, "3/4")
+    # 4 1/2 between hole columns. The arrows land on the hole center lines.
+    draw_dimension(sheet, x_left_hole, dim_below_1, x_right_hole, dim_below_1, "4 1/2")
     # 3 from the left edge to the center hole.
     draw_extension(sheet, part_left, top_bottom + EXT_GAP, part_left, dim_below_2 + EXT_OVER)
-    draw_dimension(sheet, part_left, dim_below_2, x_center, dim_below_2, "3", text_offset=(0.0, -1.3))
+    draw_dimension(sheet, part_left, dim_below_2, x_center, dim_below_2, "3")
     # Overall width, farther out.
     dim_below_3 = dim_below_2 + DIM_STEP
     draw_extension(sheet, part_left, top_bottom + EXT_GAP, part_left, dim_below_3 + EXT_OVER)
     draw_extension(sheet, part_right, top_bottom + EXT_GAP, part_right, dim_below_3 + EXT_OVER)
-    draw_dimension(sheet, part_left, dim_below_3, part_right, dim_below_3, "6", text_offset=(0.0, -1.3))
+    draw_dimension(sheet, part_left, dim_below_3, part_right, dim_below_3, "6")
 
     # Depth locations on the left of the top view.
     _, y_front_hole = top_model(0.0, BOLT_EDGE)
     _, y_back_hole = top_model(0.0, BOLT_EDGE + BOLT_PITCH_Y)
     draw_extension(sheet, part_left - EXT_GAP, top_bottom, dim_left_1 - EXT_OVER, top_bottom)
-    draw_dimension(sheet, dim_left_1, top_bottom, dim_left_1, y_front_hole, "3/4", text_offset=(-4.6, 1.2))
-    draw_dimension(
-        sheet, dim_left_1, y_front_hole, dim_left_1, y_back_hole, "2 1/2", text_offset=(-5.4, 1.2)
-    )
+    draw_dimension(sheet, dim_left_1, top_bottom, dim_left_1, y_front_hole, "3/4")
+    draw_dimension(sheet, dim_left_1, y_front_hole, dim_left_1, y_back_hole, "2 1/2")
     draw_extension(sheet, part_left - EXT_GAP, top_top, dim_left_2 - EXT_OVER, top_top)
     draw_extension(sheet, part_left - EXT_GAP, top_bottom, dim_left_2 - EXT_OVER, top_bottom)
-    draw_dimension(sheet, dim_left_2, top_top, dim_left_2, top_bottom, "4", text_offset=(-4.2, 1.2))
+    draw_dimension(sheet, dim_left_2, top_top, dim_left_2, top_bottom, "4")
 
     # Center hole, 2 from the front, on the right of the top view.
     _, y_center = top_model(0.0, CENTER_Y)
     draw_extension(sheet, part_right + EXT_GAP, top_bottom, dim_right_1 + EXT_OVER, top_bottom)
-    draw_dimension(sheet, dim_right_1, top_bottom, dim_right_1, y_center, "2", text_offset=(4.4, 1.2))
+    draw_dimension(sheet, dim_right_1, top_bottom, dim_right_1, y_center, "2")
 
     # --- Front-view dimensions ---
     dim_front_right = part_right + DIM_FIRST
     draw_extension(sheet, part_right + EXT_GAP, front_top, dim_front_right + EXT_OVER, front_top)
     draw_extension(sheet, part_right + EXT_GAP, FRONT_BOTTOM, dim_front_right + EXT_OVER, FRONT_BOTTOM)
-    draw_dimension(
-        sheet, dim_front_right, front_top, dim_front_right, FRONT_BOTTOM, "1", text_offset=(4.0, 1.2)
-    )
-
-    cbore_floor_y = front_top + CBORE_DEPTH * MM
-    dim_front_left = part_left - DIM_FIRST
-    draw_extension(sheet, part_left - EXT_GAP, front_top, dim_front_left - EXT_OVER, front_top)
-    # The counterbore floor is hidden, so the extension starts from the hidden-line height
-    # with the usual gap outside the part outline on the left.
-    draw_extension(sheet, part_left - EXT_GAP, cbore_floor_y, dim_front_left - EXT_OVER, cbore_floor_y)
-    draw_dimension(
-        sheet,
-        dim_front_left,
-        front_top,
-        dim_front_left,
-        cbore_floor_y,
-        "3/8",
-        text_offset=(-5.0, 1.2),
-    )
+    draw_dimension(sheet, dim_front_right, front_top, dim_front_right, FRONT_BOTTOM, "1")
+    # Counterbore depth is given once, in the hole callout.
 
     # --- Hole callouts on the top view ---
     # 4X 1/2 holes: leader to the upper-right bolt hole, radial.
@@ -851,25 +879,18 @@ def annotate(sheet: Sheet) -> None:
     sheet.diameter_symbol(sym_x, elbow[1] - 1.6)
     sheet.text(sym_x + 5.4, elbow[1] - 1.6, "1/2", size=TEXT_H, anchor="start")
 
-    # Center hole and counterbore. Place the note left of the hole so it
-    # stays clear of the bolt-hole callout.
+    # Center hole and counterbore. The note sits in the open area to the
+    # right of the top view, and the leader leaves the counterbore radially.
     cx, cy = top_model(CENTER_X, CENTER_Y)
     cb_r = (CBORE_DIA / 2.0) * MM
-    angle2 = math.radians(-145)
+    angle2 = math.radians(-28)
     tip2 = (cx + cb_r * math.cos(angle2), cy + cb_r * math.sin(angle2))
-    elbow2 = (tip2[0] - 14.0, tip2[1] - 11.0)
-    land_end = elbow2[0] - 8.0
+    elbow2 = (part_right + 28.0, tip2[1] - 16.0)
+    land_end = elbow2[0] + 8.0
     sheet.line(tip2[0], tip2[1], elbow2[0], elbow2[1], "leader")
     sheet.line(elbow2[0], elbow2[1], land_end, elbow2[1], "leader")
     sheet.polygon(arrowhead(tip2, (tip2[0] - elbow2[0], tip2[1] - elbow2[1])), "leader")
-    # Text sits above the shoulder and starts at the free end, so the leader
-    # does not underline the note.
-    text_x = land_end - 52.0
-    sheet.diameter_symbol(text_x, elbow2[1] - 1.6)
-    sheet.text(text_x + 5.4, elbow2[1] - 1.6, "1 THRU", size=TEXT_H, anchor="start")
-    sheet.text(text_x, elbow2[1] + 4.6, "CBORE", size=TEXT_H, anchor="start")
-    sheet.diameter_symbol(text_x + 16.0, elbow2[1] + 4.6)
-    sheet.text(text_x + 21.4, elbow2[1] + 4.6, "1 1/2 X 3/8 DEEP", size=TEXT_H, anchor="start")
+    draw_counterbore_callout(sheet, land_end + 2.0, elbow2[1] - 1.4)
 
 
 def write_svg(path: Path, sheet: Sheet) -> None:

@@ -11,27 +11,85 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="sheet">
-      <div class="sheet-frame">
-        <header class="sheet-header">
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
           <p class="kicker">Practice game</p>
           <h1>Symbol Path</h1>
-          <p class="lede">Welding print reading practice</p>
-        </header>
+        </div>
+        <div class="hud" id="hud" hidden>
+          <p class="hud-stat"><span class="hud-label">Score</span> <span id="score-value">0</span></p>
+          <p class="hud-stat"><span class="hud-label">Question</span> <span id="progress-value">1 of 10</span></p>
+          <button type="button" class="btn btn-ghost" id="missed-open">Missed questions</button>
+        </div>
+      </header>
 
-        <p class="coming-soon">Coming soon</p>
+      <p class="status" id="load-status">Loading the question bank…</p>
 
-        <footer class="title-block" aria-label="Drawing title block">
-          <div class="title-block-row">
-            <span class="label">Title</span>
-            <span class="value">Symbol Path</span>
+      <main>
+        <section class="play" id="play" hidden>
+          <figure class="drawing-panel">
+            <div class="drawing-frame" id="drawing-host" aria-live="off"></div>
+            <figcaption class="drawing-tools">
+              <button type="button" class="btn btn-ghost" id="enlarge-open">Enlarge drawing</button>
+              <span class="drawing-hint">Pinch to zoom, or enlarge the print to read small notes.</span>
+            </figcaption>
+          </figure>
+
+          <section class="question-panel" aria-labelledby="prompt">
+            <h2 class="prompt" id="prompt" tabindex="-1"></h2>
+            <div class="choices" id="choices" role="group" aria-label="Answer choices"></div>
+            <div class="feedback" id="feedback" hidden></div>
+            <button type="button" class="btn btn-primary" id="next-button" hidden>Next</button>
+          </section>
+        </section>
+
+        <section class="results" id="results" hidden>
+          <h2>Round results</h2>
+          <p class="results-score" id="results-score"></p>
+
+          <section class="results-block" aria-labelledby="focus-heading">
+            <h3 id="focus-heading">Where to focus</h3>
+            <ul class="focus-list" id="focus-list"></ul>
+          </section>
+
+          <section class="results-block" aria-labelledby="missed-heading">
+            <h3 id="missed-heading">Missed questions</h3>
+            <div id="results-missed"></div>
+          </section>
+
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary" id="retry-missed" hidden>Retry missed questions</button>
+            <button type="button" class="btn btn-primary" id="play-again">Play Again</button>
           </div>
-          <div class="title-block-row">
-            <span class="label">Status</span>
-            <span class="value">Coming soon</span>
-          </div>
-        </footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="sheet-dialog" id="missed-dialog" aria-labelledby="missed-dialog-title">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-head">
+          <h2 id="missed-dialog-title">Missed questions</h2>
+          <button type="submit" class="btn btn-ghost">Close</button>
+        </div>
+        <div id="missed-dialog-body"></div>
+      </form>
+    </dialog>
+
+    <dialog class="sheet-dialog enlarge-dialog" id="enlarge-dialog" aria-labelledby="enlarge-dialog-title">
+      <div class="dialog-card enlarge-card">
+        <div class="dialog-head">
+          <h2 id="enlarge-dialog-title">Drawing</h2>
+          <button type="button" class="btn btn-ghost" id="enlarge-close">Close</button>
+        </div>
+        <p class="drawing-hint">Drag to pan. Pinch or use the browser zoom to read notes.</p>
+        <div class="enlarge-stage" id="enlarge-stage"></div>
       </div>
-    </main>
+    </dialog>
+
+    <noscript>
+      <p class="status">Symbol Path needs JavaScript so it can show questions from the print.</p>
+    </noscript>
+    <script src="js/game.js"></script>
   </body>
 </html>

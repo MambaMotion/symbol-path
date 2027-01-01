@@ -14,3 +14,13 @@ python3 cad/mounting_plate.py
 ```
 
 The script is safe to rerun. It overwrites the SVG from the same model each time.
+
+## Angle bracket
+
+`angle_bracket.py` builds the angle bracket, projects the top, front, and right-side views with the CAD kernel, and writes `drawings/angle-bracket.svg`.
+
+From the repository root:
+
+```bash
+python3 cad/angle_bracket.py
+```

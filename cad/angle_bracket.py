@@ -875,10 +875,13 @@ def annotate(sheet: Sheet) -> None:
 
     # --- Top view: one center line per hole row and one through the hole column ---
     # The base holes and the upright holes share the same Y locations, so each
-    # row gets a single horizontal center line. Those lines also locate the
-    # holes, so they continue to the dimension and stop about 1/8 in past it.
+    # row gets a single horizontal center line. The front-hole line also locates
+    # that hole, so it continues to the 3/4 dimension and stops about 1/8 in
+    # past it. The back-hole mark ends about 1/8 in past the hole circle.
     hole_centers = [top_model(x, y) for x, y in BASE_HOLES]
+    _, y_front_hole = top_model(0.0, HOLE_Y_FRONT)
     for cx, cy in hole_centers:
+        locate = abs(cy - y_front_hole) < 0.01
         draw_hole_center_line(
             sheet,
             horizontal=True,
@@ -886,9 +889,9 @@ def annotate(sheet: Sheet) -> None:
             centers=[cx],
             half_extent=hole_r,
             outlines=[cx - hole_r, cx + hole_r],
-            extend_to=dim_top_right_1 + EXT_OVER,
-            continuous_extend=True,
-            protected=[cx + hole_r, part_right, dim_top_right_1],
+            extend_to=(dim_top_right_1 + EXT_OVER) if locate else None,
+            continuous_extend=locate,
+            protected=[cx + hole_r, part_right, dim_top_right_1] if locate else None,
         )
     col_x = hole_centers[0][0]
     hole_ys = [cy for _, cy in hole_centers]
@@ -971,18 +974,16 @@ def annotate(sheet: Sheet) -> None:
         )
 
     # --- Top-view dimensions ---
-    _, y_front_hole = top_model(0.0, HOLE_Y_FRONT)
-    _, y_back_hole = top_model(0.0, HOLE_Y_BACK)
     x_hole, _ = top_model(HOLE_X, 0.0)
 
     draw_extension(sheet, part_left - EXT_GAP, top_top, dim_left_1 - EXT_OVER, top_top)
     draw_extension(sheet, part_left - EXT_GAP, top_bottom, dim_left_1 - EXT_OVER, top_bottom)
     draw_dimension(sheet, dim_left_1, top_top, dim_left_1, top_bottom, "3")
 
-    # Hole locations on the right of the top view, using the extended center lines.
+    # Front-hole location on the right of the top view. The front-hole center
+    # line serves as the extension line for the 3/4 dimension.
     draw_extension(sheet, part_right + EXT_GAP, top_bottom, dim_top_right_1 + EXT_OVER, top_bottom)
     draw_dimension(sheet, dim_top_right_1, top_bottom, dim_top_right_1, y_front_hole, "3/4")
-    draw_dimension(sheet, dim_top_right_1, y_front_hole, dim_top_right_1, y_back_hole, "1 1/2")
     # --- Front-view dimensions ---
     _, z_hole = front_model(0.0, HOLE_Z)
     _, z_step = front_model(0.0, THICKNESS)

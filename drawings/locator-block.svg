@@ -52,54 +52,54 @@
     <text x="68.500" y="108.740" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">1/2</text>
     <line x1="48.000" y1="101.200" x2="48.000" y2="84.950" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <line x1="48.000" y1="79.350" x2="48.000" y2="63.100" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon points="48.000,101.200 47.400,97.600 48.600,97.600" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon points="48.000,63.100 48.600,66.700 47.400,66.700" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="48.000,101.200 48.600,104.800 47.400,104.800" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="48.000,63.100 47.400,59.500 48.600,59.500" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="48.000" y="83.340" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">1 1/2</text>
     <line x1="181.100" y1="50.400" x2="214.600" y2="50.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="181.100" y1="113.900" x2="214.600" y2="113.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
-    <line x1="211.600" y1="50.400" x2="211.600" y2="79.350" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <line x1="211.600" y1="84.950" x2="211.600" y2="113.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon points="211.600,50.400 212.200,54.000 211.000,54.000" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon points="211.600,113.900 211.000,110.300 212.200,110.300" fill="#111" stroke="none" data-line-type="dimension" />
+    <line x1="211.600" y1="50.400" x2="211.600" y2="76.775" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="211.600" y1="87.525" x2="211.600" y2="113.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon points="211.600,50.400 211.000,46.800 212.200,46.800" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="211.600,113.900 212.200,117.500 211.000,117.500" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="211.600" y="83.340" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">2 1/2</text>
     <line x1="78.000" y1="48.900" x2="78.000" y2="35.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="141.500" y1="48.900" x2="141.500" y2="35.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="78.000" y1="38.400" x2="104.375" y2="38.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <line x1="115.125" y1="38.400" x2="141.500" y2="38.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon points="78.000,38.400 81.600,37.800 81.600,39.000" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon points="141.500,38.400 137.900,39.000 137.900,37.800" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="78.000,38.400 74.400,39.000 74.400,37.800" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="141.500,38.400 145.100,37.800 145.100,39.000" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="109.750" y="39.590" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">2 1/2</text>
     <line x1="179.600" y1="48.900" x2="179.600" y2="35.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="160.550" y1="38.400" x2="166.075" y2="38.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <line x1="174.075" y1="38.400" x2="179.600" y2="38.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon points="160.550,38.400 164.150,37.800 164.150,39.000" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon points="179.600,38.400 176.000,39.000 176.000,37.800" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="160.550,38.400 156.950,39.000 156.950,37.800" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="179.600,38.400 183.200,37.800 183.200,39.000" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="170.075" y="39.590" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3/4</text>
     <line x1="78.000" y1="48.900" x2="78.000" y2="27.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line id="lb-ext-length-right" x1="179.600" y1="48.900" x2="179.600" y2="27.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line id="lb-dim-length-a" x1="78.000" y1="30.400" x2="124.800" y2="30.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <line id="lb-dim-length-b" x1="132.800" y1="30.400" x2="179.600" y2="30.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon id="lb-dim-length-arrow-l" points="78.000,30.400 81.600,29.800 81.600,31.000" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon id="lb-dim-length-arrow-r" points="179.600,30.400 176.000,31.000 176.000,29.800" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon id="lb-dim-length-arrow-l" points="78.000,30.400 74.400,31.000 74.400,29.800" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon id="lb-dim-length-arrow-r" points="179.600,30.400 183.200,29.800 183.200,31.000" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="128.800" y="31.590" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">4</text>
     <line x1="78.000" y1="115.400" x2="78.000" y2="128.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="78.000" y1="125.900" x2="83.525" y2="125.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <line x1="91.525" y1="125.900" x2="97.050" y2="125.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon points="78.000,125.900 81.600,125.300 81.600,126.500" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon points="97.050,125.900 93.450,126.500 93.450,125.300" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="78.000,125.900 74.400,126.500 74.400,125.300" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="97.050,125.900 100.650,125.300 100.650,126.500" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="87.525" y="127.090" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3/4</text>
     <line x1="181.100" y1="113.900" x2="198.600" y2="113.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="195.600" y1="113.900" x2="195.600" y2="100.825" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <line x1="195.600" y1="95.225" x2="195.600" y2="82.150" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon points="195.600,113.900 195.000,110.300 196.200,110.300" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon points="195.600,82.150 196.200,85.750 195.000,85.750" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="195.600,113.900 196.200,117.500 195.000,117.500" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon points="195.600,82.150 195.000,78.550 196.200,78.550" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="195.600" y="99.215" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">1 1/4</text>
     <line x1="76.500" y1="149.900" x2="57.000" y2="149.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line id="lb-ext-height-bottom" x1="76.500" y1="188.000" x2="57.000" y2="188.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line id="lb-dim-height-a" x1="60.000" y1="149.900" x2="60.000" y2="166.150" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <line id="lb-dim-height-b" x1="60.000" y1="171.750" x2="60.000" y2="188.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon id="lb-dim-height-arrow-t" points="60.000,149.900 60.600,153.500 59.400,153.500" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon id="lb-dim-height-arrow-b" points="60.000,188.000 59.400,184.400 60.600,184.400" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon id="lb-dim-height-arrow-t" points="60.000,149.900 59.400,146.300 60.600,146.300" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon id="lb-dim-height-arrow-b" points="60.000,188.000 60.600,191.600 59.400,191.600" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="60.000" y="170.140" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">1 1/2</text>
     <line x1="181.100" y1="175.300" x2="196.600" y2="175.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="181.100" y1="188.000" x2="196.600" y2="188.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />

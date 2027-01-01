@@ -455,80 +455,91 @@ def hidden_dasharray(length: float) -> str:
     return f"{dash:.2f} {HIDDEN_GAP:.2f}"
 
 
-def center_dasharray(length: float, anchor: float) -> str | None:
-    """Dash pattern with a long dash centered on the feature.
+def center_dasharray(length: float, anchor: float) -> str:
+    """Long-short center-line pattern matching the Mounting Plate.
 
-    Returns None when the line is short enough to draw unbroken.
-    The drawn pattern starts and ends on a dash.
+    A long dash is centered on the hole when the line is long enough.
+    A short mark keeps a short dash at the hole center so it still reads
+    as a center line. The pattern always starts and ends on a dash and
+    never collapses to one solid stroke.
     """
-    if length < 22.0:
-        return None
-
     gap = CENTER_GAP
     short = CENTER_SHORT
-    long = min(CENTER_LONG, max(8.0, length * 0.30))
+    long = CENTER_LONG
     anchor = min(max(anchor, 0.0), length)
+    cross = short if length < 28.0 else min(long, max(8.0, length * 0.30))
+    half = cross / 2.0
+    dashes = [[max(0.0, anchor - half), min(length, anchor + half)]]
 
-    half = long / 2.0
-    center = [max(0.0, anchor - half), min(length, anchor + half)]
-    dashes = [center]
+    def fill_right(start: float) -> None:
+        pos = start
+        short_next = length >= 28.0
+        while length - pos > gap + 1.2:
+            pos += gap
+            dash_len = short if short_next else long
+            dash_end = min(length, pos + dash_len)
+            if length - dash_end < gap + 1.2:
+                dash_end = length
+            if dash_end - pos < 0.8:
+                break
+            dashes.append([pos, dash_end])
+            pos = dash_end
+            short_next = not short_next
+            if pos >= length - 0.01:
+                return
+        if dashes[-1][1] < length - 0.01 and length - dashes[-1][1] <= gap + 1.2:
+            # Close a short remainder onto the previous dash only when a gap
+            # would leave an unreadable speck. Otherwise keep the gap.
+            if length - dashes[-1][1] < gap:
+                dashes[-1][1] = length
 
-    def fill(start: float, end: float, toward_end: bool) -> None:
-        if toward_end:
-            pos = start
-            short_next = True
-            while end - pos > gap + 2.0:
-                pos += gap
-                dash_len = short if short_next else long
-                dash_end = min(end, pos + dash_len)
-                if end - dash_end < gap + 2.0:
-                    dash_end = end
-                dashes.append([pos, dash_end])
-                pos = dash_end
-                short_next = not short_next
-                if pos >= end - 0.01:
-                    return
-            dashes[-1][1] = end
-        else:
-            pos = start
-            short_next = True
-            while pos - end > gap + 2.0:
-                pos -= gap
-                dash_len = short if short_next else long
-                dash_start = max(end, pos - dash_len)
-                if dash_start - end < gap + 2.0:
-                    dash_start = end
-                dashes.append([dash_start, pos])
-                pos = dash_start
-                short_next = not short_next
-                if pos <= end + 0.01:
-                    return
-            dashes[-1][0] = end
+    def fill_left(start: float) -> None:
+        pos = start
+        short_next = length >= 28.0
+        added = []
+        while pos > gap + 1.2:
+            pos -= gap
+            dash_len = short if short_next else long
+            dash_start = max(0.0, pos - dash_len)
+            if dash_start < gap + 1.2:
+                dash_start = 0.0
+            if pos - dash_start < 0.8:
+                break
+            added.append([dash_start, pos])
+            pos = dash_start
+            short_next = not short_next
+            if pos <= 0.01:
+                break
+        dashes.extend(added)
 
-    fill(center[1], length, True)
-    fill(center[0], 0.0, False)
+    fill_right(dashes[0][1])
+    fill_left(dashes[0][0])
     dashes.sort()
 
-    merged = [dashes[0][:]]
-    for start, stop in dashes[1:]:
-        if start <= merged[-1][1] + 0.05:
-            merged[-1][1] = max(merged[-1][1], stop)
-        else:
-            merged.append([start, stop])
-    if merged[0][0] > 0.05:
-        merged[0][0] = 0.0
-    if merged[-1][1] < length - 0.05:
-        merged[-1][1] = length
+    # Guarantee a visible gap pattern. A single dash means the line is solid.
+    if len(dashes) == 1:
+        mid = anchor
+        dash = min(short, max(2.0, length * 0.28))
+        left_end = max(1.2, mid - gap - dash)
+        right_start = min(length - 1.2, mid + gap + dash)
+        dashes = [[0.0, left_end], [mid - dash / 2.0, mid + dash / 2.0], [right_start, length]]
+        dashes = [d for d in dashes if d[1] - d[0] > 0.6]
+        dashes.sort()
 
+    dashes[0][0] = 0.0
+    dashes[-1][1] = length
     seq: list[float] = []
     cursor = 0.0
-    for start, stop in merged:
+    for start, stop in dashes:
+        start = max(start, cursor)
         if start > cursor + 0.01:
             seq.append(start - cursor)
-        seq.append(stop - start)
-        cursor = stop
-    if merged[0][0] > 0.01:
-        seq = [0.01] + seq
+        seq.append(max(stop - start, 0.4))
+        cursor = max(cursor, stop)
+    if len(seq) < 3:
+        # Last resort: short dash, gap, short dash.
+        end_dash = max(1.2, (length - gap) / 2.0)
+        seq = [end_dash, gap, max(length - end_dash - gap, 1.2)]
     return " ".join(f"{v:.2f}" for v in seq)
 
 
@@ -650,6 +661,8 @@ def draw_center_line(
         anchor_dist = math.hypot(anchor[0] - x1, anchor[1] - y1)
     pattern = center_dasharray(length, anchor_dist)
     sheet.line(x1, y1, x2, y2, "center", dash=pattern, eid=eid)
+    if " " not in pattern:
+        raise RuntimeError(f"Center line collapsed to a solid stroke: {pattern}")
 
 
 def draw_extension(
@@ -792,54 +805,44 @@ def annotate(sheet: Sheet) -> None:
 
     dim_left_1 = FRONT_LEFT - 14.0
     dim_top_right_1 = part_right + 14.0
-    dim_top_right_2 = dim_top_right_1 + 16.0
     dim_front_left = FRONT_LEFT - 14.0
-    dim_front_below = FRONT_BOTTOM + DIM_FIRST + DIM_STEP
     dim_right_1 = right_right + 14.0
-    dim_right_2 = dim_right_1 + 16.0
+    dim_front_hole = FRONT_BOTTOM + DIM_FIRST
 
-    # --- Center lines in the top view, through the two base holes ---
+    # --- Top view: one center line per hole row and column ---
+    # The base holes and the upright holes share the same Y locations, so each
+    # row gets a single horizontal center line. Those lines stop about 1/8 in
+    # past the hole-location dimension.
+    upright_left, _ = top_model(0.0, 0.0)
     for x, y in BASE_HOLES:
         cx, cy = top_model(x, y)
-        left = cx - hole_r - CENTER_EXT
-        right = cx + hole_r + CENTER_EXT
-        top = cy - hole_r - CENTER_EXT
-        bot = cy + hole_r + CENTER_EXT
-        # Horizontal center lines continue right to the depth dimensions.
-        right = dim_top_right_2 + EXT_OVER
-        draw_center_line(sheet, left, cy, right, cy, anchor=(cx, cy))
+        draw_center_line(
+            sheet,
+            upright_left - CENTER_EXT,
+            cy,
+            dim_top_right_1 + EXT_OVER,
+            cy,
+            anchor=(cx, cy),
+        )
         draw_center_line(
             sheet,
             cx,
-            top,
+            cy - hole_r - CENTER_EXT,
             cx,
-            bot,
+            cy + hole_r + CENTER_EXT,
             anchor=(cx, cy),
             eid="ab-center-top-base-hole" if _almost(y, HOLE_Y_FRONT) else None,
         )
 
-    # Top-view center lines for the upright holes, which appear as hidden lines.
-    for y, z in UPRIGHT_HOLES:
-        _, cy = top_model(0.0, y)
-        x_left, _ = top_model(0.0, y)
-        x_right, _ = top_model(THICKNESS, y)
-        draw_center_line(
-            sheet,
-            x_left - CENTER_EXT,
-            cy,
-            dim_top_right_1 + EXT_OVER,
-            cy,
-            anchor=((x_left + x_right) / 2.0, cy),
-        )
-
-    # Front-view center lines: one column for the base holes, one row for the upright holes.
+    # Front-view center lines. The base-hole center line is the end of the
+    # 2 in. locating dimension, so it stops about 1/8 in past that dimension.
     sx, sy_mid = front_model(HOLE_X, THICKNESS / 2.0)
     draw_center_line(
         sheet,
         sx,
         FRONT_BOTTOM - THICKNESS * MM - CENTER_EXT,
         sx,
-        FRONT_BOTTOM + DIM_FIRST + DIM_STEP + EXT_OVER,
+        dim_front_hole + EXT_OVER,
         anchor=(sx, sy_mid),
         eid="ab-center-front-base-hole",
     )
@@ -854,14 +857,16 @@ def annotate(sheet: Sheet) -> None:
         anchor=((hx0 + hx1) / 2.0, hy),
     )
 
-    # Right-view center marks on the two visible upright holes.
+    # Right-view center marks. The front hole's horizontal center line continues
+    # to the 2 in. dimension and stops about 1/8 in past it.
     for y, z in UPRIGHT_HOLES:
         cx, cy = right_model(y, z)
+        right_end = dim_right_1 + EXT_OVER if _almost(y, HOLE_Y_FRONT) else cx + hole_r + CENTER_EXT
         draw_center_line(
             sheet,
             cx - hole_r - CENTER_EXT,
             cy,
-            cx + hole_r + CENTER_EXT,
+            right_end,
             cy,
             anchor=(cx, cy),
         )
@@ -904,7 +909,6 @@ def annotate(sheet: Sheet) -> None:
     _, z_hole = front_model(0.0, HOLE_Z)
     _, z_step = front_model(0.0, THICKNESS)
     x_hole_front, _ = front_model(HOLE_X, 0.0)
-    dim_front_hole = FRONT_BOTTOM + DIM_FIRST
     dim_front_below = dim_front_hole + DIM_STEP
     # Base-hole location from the left edge. The arrow lands on the hole center line.
     draw_extension(sheet, part_left, FRONT_BOTTOM + EXT_GAP, part_left, dim_front_hole + EXT_OVER)
@@ -968,18 +972,15 @@ def annotate(sheet: Sheet) -> None:
         ids=("ab-dim-thick-a", "ab-dim-thick-b", "ab-dim-thick-arrow-t", "ab-dim-thick-arrow-b"),
     )
 
+    # Upright thickness, shown once on the front view.
+    upright_right = part_left + THICKNESS * MM
+    dim_upright = front_top - DIM_FIRST
+    draw_extension(sheet, part_left, front_top - EXT_GAP, part_left, dim_upright - EXT_OVER)
+    draw_extension(sheet, upright_right, front_top - EXT_GAP, upright_right, dim_upright - EXT_OVER)
+    draw_dimension(sheet, part_left, dim_upright, upright_right, dim_upright, "1/2")
+
     # --- Right-view dimensions ---
     _, z_side_hole = right_model(0.0, HOLE_Z)
-    # Extend the hole center line to the locating dimension.
-    hole_cx, hole_cy = right_model(HOLE_Y_FRONT, HOLE_Z)
-    draw_center_line(
-        sheet,
-        hole_cx,
-        hole_cy,
-        dim_right_1 + EXT_OVER,
-        hole_cy,
-        anchor=(hole_cx, hole_cy),
-    )
     draw_extension(sheet, right_right + EXT_GAP, FRONT_BOTTOM, dim_right_1 + EXT_OVER, FRONT_BOTTOM)
     draw_dimension(sheet, dim_right_1, FRONT_BOTTOM, dim_right_1, z_side_hole, "2")
 

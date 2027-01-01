@@ -70,6 +70,12 @@
       views: { x: 16, y: 16, w: 360, h: 200 },
       full: FULL_SHEET,
     },
+    "drawings/locator-block.svg": {
+      "title-block": { x: 226, y: 200, w: 202, h: 76 },
+      "hole-callouts": { x: 36, y: 8, w: 280, h: 140 },
+      views: { x: 28, y: 8, w: 280, h: 196 },
+      full: FULL_SHEET,
+    },
   };
 
   var els = {

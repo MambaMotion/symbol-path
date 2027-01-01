@@ -915,7 +915,7 @@ def draw_dimension(
     mx = (x1 + x2) / 2.0 + ux * text_shift
     my = (y1 + y2) / 2.0 + uy * text_shift
     vertical = abs(dy) >= abs(dx)
-    gap = (TEXT_H + 2.2) if vertical else max(8.0, len(label) * 2.15)
+    gap = max(TEXT_H + 2.2, len(label) * 2.15) if vertical else max(8.0, len(label) * 2.15)
     gx, gy = ux * gap / 2.0, uy * gap / 2.0
     id_a, id_b, id_l, id_r = ids if ids else (None, None, None, None)
     # Small spans cannot hold two arrowheads and the measurement, so the
@@ -936,8 +936,8 @@ def draw_dimension(
     else:
         sheet.line(x1, y1, mx - gx, my - gy, "dimension", eid=id_a)
         sheet.line(mx + gx, my + gy, x2, y2, "dimension", eid=id_b)
-        sheet.polygon(arrowhead((x1, y1), (-ux, -uy)), "dimension", eid=id_l)
-        sheet.polygon(arrowhead((x2, y2), (ux, uy)), "dimension", eid=id_r)
+        sheet.polygon(arrowhead((x1, y1), (ux, uy)), "dimension", eid=id_l)
+        sheet.polygon(arrowhead((x2, y2), (-ux, -uy)), "dimension", eid=id_r)
         sheet.text(mx, my + TEXT_H * 0.35, label)
 
 

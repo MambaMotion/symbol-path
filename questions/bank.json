@@ -1,5 +1,15 @@
 {
   "roundSize": 10,
+  "parts": {
+    "mounting-plate": {
+      "drawing": "drawings/mounting-plate.svg",
+      "approved": true
+    },
+    "angle-bracket": {
+      "drawing": "drawings/angle-bracket.svg",
+      "approved": true
+    }
+  },
   "questions": [
     {
       "id": "mp-sample-material",
@@ -1112,6 +1122,347 @@
         "5"
       ],
       "explanation": "A callout with no count refers to the one hole its leader points to."
+    },
+    {
+      "id": "ab-sample-title",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-identification",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "What is the title of this part?",
+      "answer": "ANGLE BRACKET",
+      "choices": [
+        "ANGLE BRACKET",
+        "MOUNTING PLATE",
+        "PIPE FLANGE",
+        "LOCATOR BLOCK"
+      ],
+      "explanation": "The TITLE field in the title block reads ANGLE BRACKET."
+    },
+    {
+      "id": "ab-sample-drawing-number",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-identification",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "What is the drawing number of this print?",
+      "answer": "SP-102",
+      "choices": [
+        "SP-102",
+        "SP-101",
+        "A36",
+        "1 OF 1"
+      ],
+      "explanation": "The DRAWING NO. field in the title block is SP-102."
+    },
+    {
+      "id": "ab-sample-material",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-material",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "What material is the angle bracket made from?",
+      "answer": "ASTM A36 STEEL",
+      "choices": [
+        "ASTM A36 STEEL",
+        "AISI 1020 STEEL",
+        "ALUMINUM 6061",
+        "CAST IRON"
+      ],
+      "explanation": "The MATERIAL field in the title block reads ASTM A36 STEEL."
+    },
+    {
+      "id": "ab-sample-scale-meaning",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-scale",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "The title block scale is 1:1. What does that scale mean?",
+      "answer": "The drawing is full size.",
+      "choices": [
+        "The drawing is full size.",
+        "The drawing is half size.",
+        "The drawing is twice the size of the part.",
+        "The drawing uses millimeters."
+      ],
+      "explanation": "A scale of 1:1 means the drawing is the same size as the actual part."
+    },
+    {
+      "id": "ab-sample-diameter-symbol",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-diameter",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "multiple-choice",
+      "focus": "hole-callouts",
+      "prompt": "What does the ⌀ symbol mean on this print?",
+      "answer": "Diameter",
+      "choices": [
+        "Diameter",
+        "Radius",
+        "Depth",
+        "Counterbore"
+      ],
+      "explanation": "The ⌀ symbol means diameter, the distance across a hole through its center."
+    },
+    {
+      "id": "ab-sample-hole-diameter",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-diameter",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "multiple-choice",
+      "focus": "hole-callouts",
+      "prompt": "What is the diameter of the holes?",
+      "answer": "1/2 inch",
+      "choices": [
+        "1/2 inch",
+        "1/4 inch",
+        "3/4 inch",
+        "1 inch"
+      ],
+      "explanation": "The hole callout reads ⌀1/2, 4 HOLES, so each hole is 1/2 inch in diameter."
+    },
+    {
+      "id": "ab-sample-hole-count",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-count",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "multiple-choice",
+      "focus": "hole-callouts",
+      "prompt": "How many holes does the callout ⌀1/2, 4 HOLES specify?",
+      "answer": "4",
+      "choices": [
+        "4",
+        "1",
+        "2",
+        "5"
+      ],
+      "explanation": "The words 4 HOLES mean the print has four holes of that size."
+    },
+    {
+      "id": "ab-sample-click-visible",
+      "status": "sample",
+      "game": 1,
+      "topic": "visible-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "visible",
+      "prompt": "Click a visible line on this print.",
+      "answer": "A visible line",
+      "explanation": "A visible line is a thick line that defines the shape and shows the outline and edges of an object."
+    },
+    {
+      "id": "ab-sample-click-hidden",
+      "status": "sample",
+      "game": 1,
+      "topic": "hidden-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "hidden",
+      "prompt": "Click a hidden line on this print.",
+      "answer": "A hidden line",
+      "explanation": "A hidden line is a thin dashed line that shows features hidden from view."
+    },
+    {
+      "id": "ab-sample-click-center",
+      "status": "sample",
+      "game": 1,
+      "topic": "center-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "center",
+      "prompt": "Click a center line on this print.",
+      "answer": "A center line",
+      "explanation": "A center line is a thin line of alternating long and short dashes that locates the centers of arcs and circles."
+    },
+    {
+      "id": "ab-sample-click-dimension",
+      "status": "sample",
+      "game": 1,
+      "topic": "dimension-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "dimension",
+      "prompt": "Click a dimension line on this print.",
+      "answer": "A dimension line",
+      "explanation": "A dimension line is a thin line that shows the size or location of a feature, with the measurement placed in it."
+    },
+    {
+      "id": "ab-sample-click-extension",
+      "status": "sample",
+      "game": 1,
+      "topic": "extension-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "extension",
+      "prompt": "Click an extension line on this print.",
+      "answer": "An extension line",
+      "explanation": "An extension line is a thin line that extends from the object to show where a dimension starts and ends."
+    },
+    {
+      "id": "ab-sample-identify-visible",
+      "status": "sample",
+      "game": 2,
+      "topic": "visible-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"ab-visible-front-bottom\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Visible line",
+      "choices": [
+        "Visible line",
+        "Hidden line",
+        "Center line",
+        "Phantom line"
+      ],
+      "explanation": "A visible line is a thick line that defines the shape and shows the outline and edges of an object."
+    },
+    {
+      "id": "ab-sample-identify-hidden",
+      "status": "sample",
+      "game": 2,
+      "topic": "hidden-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"ab-hidden-front-base-hole\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Hidden line",
+      "choices": [
+        "Hidden line",
+        "Visible line",
+        "Center line",
+        "Phantom line"
+      ],
+      "explanation": "A hidden line is a thin dashed line that shows features hidden from view."
+    },
+    {
+      "id": "ab-sample-identify-center",
+      "status": "sample",
+      "game": 2,
+      "topic": "center-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"ab-center-side-hole\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Center line",
+      "choices": [
+        "Center line",
+        "Hidden line",
+        "Extension line",
+        "Phantom line"
+      ],
+      "explanation": "A center line is a thin line of alternating long and short dashes that locates the centers of arcs and circles."
+    },
+    {
+      "id": "ab-sample-identify-dimension",
+      "status": "sample",
+      "game": 2,
+      "topic": "dimension-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"ab-dim-width-a\"], [id=\"ab-dim-width-b\"], [id=\"ab-dim-width-arrow-l\"], [id=\"ab-dim-width-arrow-r\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Dimension line",
+      "choices": [
+        "Dimension line",
+        "Extension line",
+        "Leader line",
+        "Visible line"
+      ],
+      "explanation": "A dimension line is a thin line that shows the size or location of a feature, with the measurement placed in it."
+    },
+    {
+      "id": "ab-sample-identify-extension",
+      "status": "sample",
+      "game": 2,
+      "topic": "extension-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"ab-ext-width-right\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Extension line",
+      "choices": [
+        "Extension line",
+        "Dimension line",
+        "Center line",
+        "Visible line"
+      ],
+      "explanation": "An extension line is a thin line that extends from the object to show where a dimension starts and ends."
+    },
+    {
+      "id": "ab-sample-identify-leader",
+      "status": "sample",
+      "game": 2,
+      "topic": "leader-lines",
+      "part": "angle-bracket",
+      "symbol": null,
+      "drawing": "drawings/angle-bracket.svg",
+      "interaction": "identify-line",
+      "focus": "hole-callouts",
+      "highlight": "[id=\"ab-leader-holes\"], [id=\"ab-leader-holes-land\"], [id=\"ab-leader-holes-arrow\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Leader line",
+      "choices": [
+        "Leader line",
+        "Dimension line",
+        "Extension line",
+        "Visible line"
+      ],
+      "explanation": "A leader is a thin line with an arrowhead that calls out a specific feature or note."
     }
   ]
 }

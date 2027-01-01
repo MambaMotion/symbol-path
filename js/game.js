@@ -47,11 +47,19 @@
 
   var FULL_SHEET = { x: 0, y: 0, w: 431.8, h: 279.4 };
 
-  var FOCUS_REGIONS = {
-    "title-block": { x: 226, y: 200, w: 202, h: 76 },
-    "hole-callouts": { x: 28, y: 14, w: 278, h: 148 },
-    views: { x: 28, y: 14, w: 350, h: 190 },
-    full: FULL_SHEET,
+  var FOCUS_BY_DRAWING = {
+    "drawings/mounting-plate.svg": {
+      "title-block": { x: 226, y: 200, w: 202, h: 76 },
+      "hole-callouts": { x: 28, y: 14, w: 278, h: 148 },
+      views: { x: 28, y: 14, w: 350, h: 190 },
+      full: FULL_SHEET,
+    },
+    "drawings/angle-bracket.svg": {
+      "title-block": { x: 226, y: 200, w: 202, h: 76 },
+      "hole-callouts": { x: 18, y: 10, w: 250, h: 118 },
+      views: { x: 8, y: 8, w: 258, h: 224 },
+      full: FULL_SHEET,
+    },
   };
 
   var els = {
@@ -144,7 +152,10 @@
     if (!question || state.showFullSheet) {
       return FULL_SHEET;
     }
-    return FOCUS_REGIONS[question.focus] || FOCUS_REGIONS.views;
+    var regions =
+      FOCUS_BY_DRAWING[question.drawing] ||
+      FOCUS_BY_DRAWING["drawings/mounting-plate.svg"];
+    return regions[question.focus] || regions.views;
   }
 
   function applyFocus(svg, question) {
@@ -748,12 +759,26 @@
     els.results.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  function partIsApproved(question) {
+    if (!question.part) {
+      return true;
+    }
+    var parts = bank.parts || {};
+    var info = parts[question.part];
+    // A part stays out of live rounds until the owner sets approved to true.
+    if (!info) {
+      return true;
+    }
+    return info.approved !== false;
+  }
+
   function playableQuestions(questions) {
     return questions.filter(function (question) {
       return (
-        question.interaction === "multiple-choice" ||
-        question.interaction === "click-line" ||
-        question.interaction === "identify-line"
+        partIsApproved(question) &&
+        (question.interaction === "multiple-choice" ||
+          question.interaction === "click-line" ||
+          question.interaction === "identify-line")
       );
     });
   }

@@ -67,6 +67,7 @@ THIN = 0.5
 THICK = 1.0
 HIDDEN_DASH = 3.0
 HIDDEN_GAP = 1.5
+CENTER_LONG = 19.0
 CENTER_SHORT = 3.0
 CENTER_GAP = 1.6
 
@@ -478,11 +479,54 @@ def _dasharray(length: float, dashes: list[tuple[float, float]]) -> str:
     return " ".join(f"{v:.2f}" for v in seq)
 
 
+def continuous_center_dashes(
+    start: float,
+    end: float,
+    protected: list[float],
+) -> list[tuple[float, float]]:
+    """Long-short-long dashes from `start` to `end`, starting and ending on a dash.
+
+    Used where a hole center line continues out to a dimension and serves as
+    the extension line. Gaps stay off the hole outline, the part outline, and
+    the dimension line.
+    """
+    span = end - start
+    if span < 4.0:
+        raise RuntimeError("Center-line continuation is too short")
+    dashes: list[tuple[float, float]] = []
+    pos = start
+    first_end = min(end, start + CENTER_LONG)
+    if end - first_end < CENTER_GAP + CENTER_SHORT + CENTER_GAP + 4.0:
+        dashes.append((start, end))
+    else:
+        dashes.append((start, first_end))
+        pos = first_end + CENTER_GAP
+        dashes.append((pos, pos + CENTER_SHORT))
+        pos = pos + CENTER_SHORT + CENTER_GAP
+        while end - pos > CENTER_LONG + CENTER_GAP + CENTER_SHORT + CENTER_GAP + 4.0:
+            dashes.append((pos, pos + CENTER_LONG))
+            pos = pos + CENTER_LONG + CENTER_GAP
+            dashes.append((pos, pos + CENTER_SHORT))
+            pos = pos + CENTER_SHORT + CENTER_GAP
+        if end - pos < 2.0:
+            raise RuntimeError("Center-line continuation does not close on a dash")
+        dashes.append((pos, end))
+
+    gaps = [(left[1], right[0]) for left, right in zip(dashes, dashes[1:])]
+    for point in protected:
+        if any(gap_a - 0.05 <= point <= gap_b + 0.05 for gap_a, gap_b in gaps):
+            raise RuntimeError(f"Center-line gap lands on outline {point:.2f}")
+        if not any(dash_a - 0.05 <= point <= dash_b + 0.05 for dash_a, dash_b in dashes):
+            raise RuntimeError(f"Center line does not cross outline {point:.2f}")
+    return dashes
+
+
 def hole_center_dashes(
     centers: list[float],
     start: float,
     end: float,
     outlines: list[float],
+    close_end: bool = True,
 ) -> list[tuple[float, float]]:
     """Short dash on each hole center, long dashes across the hole outlines.
 
@@ -504,16 +548,21 @@ def hole_center_dashes(
         dashes.append((cursor, long_end))
         dashes.append((short_a, short_b))
         cursor = short_b + gap
-    if end - cursor < 2.0:
-        raise RuntimeError("Center-line closing dash is too short to cross the hole")
-    dashes.append((cursor, end))
+    if close_end:
+        if end - cursor < 2.0:
+            raise RuntimeError("Center-line closing dash is too short to cross the hole")
+        dashes.append((cursor, end))
 
     # A gap must not land on a hole outline. The long dash has to cross it.
     gaps = []
     ordered = sorted(dashes)
     for left, right in zip(ordered, ordered[1:]):
         gaps.append((left[1], right[0]))
+    covered_until = ordered[-1][1]
     for outline in outlines:
+        # A continued center line crosses the far outline after this mark.
+        if not close_end and outline > covered_until + 0.05:
+            continue
         if any(gap_a - 0.05 <= outline <= gap_b + 0.05 for gap_a, gap_b in gaps):
             raise RuntimeError(f"Center-line gap lands on hole outline {outline:.2f}")
         if not any(dash_a - 0.05 <= outline <= dash_b + 0.05 for dash_a, dash_b in ordered):
@@ -632,6 +681,8 @@ def draw_hole_center_line(
     half_extent: float,
     outlines: list[float],
     extend_to: float | None = None,
+    continuous_extend: bool = False,
+    protected: list[float] | None = None,
     eid: str | None = None,
 ) -> None:
     """Draw one hole center line, or one line through a row of holes.
@@ -640,19 +691,34 @@ def draw_hole_center_line(
     hole outline and ends about 1/8 in past the hole. `extend_to` is used only
     when this center line is also the extension line for a dimension; the line
     then continues and stops about 1/8 in past that dimension line.
+    `continuous_extend` keeps the long-short-long center-line pattern running
+    from the hole to that stop, with no separate extension segment and no gap
+    where an extension line would otherwise start.
     """
     centers = sorted(centers)
     mark_start = centers[0] - half_extent - CENTER_OVER
     mark_end = centers[-1] + half_extent + CENTER_OVER
-    dashes = hole_center_dashes(centers, mark_start, mark_end, outlines)
     line_end = mark_end
-    if extend_to is not None:
-        if extend_to < mark_end + CENTER_GAP + 2.0:
+    if extend_to is not None and continuous_extend:
+        if extend_to < mark_end + 2.0:
             raise RuntimeError("Dimension extension is too short for the center line")
-        # End the hole mark, leave a gap, then run one dash out to the dimension.
-        # That dash crosses the part outline and the dimension line.
-        dashes.append((mark_end + CENTER_GAP, extend_to))
+        dashes = hole_center_dashes(
+            centers, mark_start, mark_end, outlines, close_end=False
+        )
+        cont_start = centers[-1] + CENTER_SHORT / 2.0 + CENTER_GAP
+        dashes.extend(
+            continuous_center_dashes(cont_start, extend_to, protected or outlines)
+        )
         line_end = extend_to
+    else:
+        dashes = hole_center_dashes(centers, mark_start, mark_end, outlines)
+        if extend_to is not None:
+            if extend_to < mark_end + CENTER_GAP + 2.0:
+                raise RuntimeError("Dimension extension is too short for the center line")
+            # End the hole mark, leave a gap, then run one dash out to the dimension.
+            # That dash crosses the part outline and the dimension line.
+            dashes.append((mark_end + CENTER_GAP, extend_to))
+            line_end = extend_to
     if horizontal:
         origin = mark_start
         pattern = _dasharray(line_end - origin, [(a - origin, b - origin) for a, b in dashes])
@@ -821,6 +887,8 @@ def annotate(sheet: Sheet) -> None:
             half_extent=hole_r,
             outlines=[cx - hole_r, cx + hole_r],
             extend_to=dim_top_right_1 + EXT_OVER,
+            continuous_extend=True,
+            protected=[cx + hole_r, part_right, dim_top_right_1],
         )
     col_x = hole_centers[0][0]
     hole_ys = [cy for _, cy in hole_centers]
@@ -875,6 +943,8 @@ def annotate(sheet: Sheet) -> None:
         half_extent=hole_r,
         outlines=[x + sign * hole_r for x in side_xs for sign in (-1.0, 1.0)],
         extend_to=dim_right_1 + EXT_OVER,
+        continuous_extend=True,
+        protected=[max(side_xs) + hole_r, right_right, dim_right_1],
     )
     for cx, cy in side_holes:
         draw_hole_center_line(

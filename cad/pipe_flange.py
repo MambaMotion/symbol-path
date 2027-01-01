@@ -1177,7 +1177,9 @@ def annotate(sheet: Sheet) -> None:
     # Bolt-hole callout in the open area above and to the right of the top view.
     hx, hy = hole_centers()[0]
     sx, sy = map_top(hx, hy)
-    elbow = (top_right + 10.0, cy - 36.0)
+    # Keep the note above the bolt-circle dimension extension so no line
+    # crosses the callout text. The leader still ends on the upper-right hole.
+    elbow = (top_right + 10.0, 40.0)
     tip_ang = math.atan2(elbow[1] - sy, elbow[0] - sx)
     tip = (sx + hole_r * math.cos(tip_ang), sy + hole_r * math.sin(tip_ang))
     draw_leader(

@@ -120,12 +120,12 @@
     <circle cx="47.292" cy="162.262" r="1.292" fill="none" stroke="#111" stroke-width="0.5" data-line-type="annotation" />
     <line x1="46.194" y1="163.360" x2="48.390" y2="161.164" stroke="#111" stroke-width="0.5" data-line-type="annotation" />
     <text x="51.200" y="163.350" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">2</text>
-    <line id="pf-leader-holes" x1="182.400" y1="56.991" x2="215.000" y2="53.450" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="leader" />
-    <line id="pf-leader-holes-land" x1="215.000" y1="53.450" x2="223.000" y2="53.450" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="leader" />
-    <polygon id="pf-leader-holes-arrow" points="182.400,56.991 185.914,56.005 186.044,57.198" fill="#111" stroke="none" data-line-type="leader" />
-    <circle cx="226.292" cy="50.762" r="1.292" fill="none" stroke="#111" stroke-width="0.5" data-line-type="annotation" />
-    <line x1="225.194" y1="51.860" x2="227.390" y2="49.664" stroke="#111" stroke-width="0.5" data-line-type="annotation" />
-    <text x="230.200" y="51.850" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">3/4, 4 HOLES</text>
+    <line id="pf-leader-holes" x1="181.687" y1="54.269" x2="215.000" y2="40.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="leader" />
+    <line id="pf-leader-holes-land" x1="215.000" y1="40.000" x2="223.000" y2="40.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="leader" />
+    <polygon id="pf-leader-holes-arrow" points="181.687,54.269 184.760,52.300 185.232,53.403" fill="#111" stroke="none" data-line-type="leader" />
+    <circle cx="226.292" cy="37.312" r="1.292" fill="none" stroke="#111" stroke-width="0.5" data-line-type="annotation" />
+    <line x1="225.194" y1="38.410" x2="227.390" y2="36.214" stroke="#111" stroke-width="0.5" data-line-type="annotation" />
+    <text x="230.200" y="38.400" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">3/4, 4 HOLES</text>
     <text x="141.500" y="204.000" font-family="DejaVu Sans, sans-serif" font-size="3.60" font-weight="bold" text-anchor="middle" fill="#111">SECTION A-A</text>
     <line x1="10.000" y1="10.000" x2="421.800" y2="10.000" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="border" />
     <line x1="421.800" y1="10.000" x2="421.800" y2="269.400" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="border" />

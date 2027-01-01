@@ -34,6 +34,7 @@
     center: "a center line",
     dimension: "a dimension line",
     extension: "an extension line",
+    leader: "a leader line",
   };
 
   var CLICK_LINE_TYPES = {
@@ -170,6 +171,9 @@
     if (question && question.interaction === "click-line") {
       els.drawingHint.textContent =
         "Hover or press a line to highlight it, then click to answer. Show full sheet if you need the rest of the print.";
+    } else if (question && question.interaction === "identify-line") {
+      els.drawingHint.textContent =
+        "One line is highlighted. Name its type. Show full sheet if you need the rest of the print.";
     } else {
       els.drawingHint.textContent =
         "The print opens on the part this question asks about. Show full sheet to see the whole drawing.";
@@ -208,7 +212,10 @@
 
   function renderChoices(question) {
     els.choices.replaceChildren();
-    if (question.interaction !== "multiple-choice") {
+    if (
+      question.interaction !== "multiple-choice" &&
+      question.interaction !== "identify-line"
+    ) {
       els.choices.hidden = true;
       return;
     }
@@ -382,8 +389,7 @@
     });
   }
 
-  function highlightLine(svg, el) {
-    clearHighlight(svg);
+  function highlightElement(svg, el) {
     if (!el) {
       return;
     }
@@ -415,6 +421,43 @@
       el.setAttribute("data-orig-stroke", el.getAttribute("stroke") || "#111");
       el.setAttribute("stroke", "#ffbf1a");
     }
+  }
+
+  function highlightLine(svg, el) {
+    clearHighlight(svg);
+    highlightElement(svg, el);
+  }
+
+  function highlightLines(svg, elements) {
+    clearHighlight(svg);
+    elements.forEach(function (el) {
+      highlightElement(svg, el);
+    });
+  }
+
+  function isHighlightableLine(el) {
+    if (!el || !el.getAttribute) {
+      return false;
+    }
+    if (el.getAttribute("data-feature") === "hole") {
+      return false;
+    }
+    var tag = el.tagName.toLowerCase();
+    return tag === "line" || tag === "polygon" || tag === "polyline" || tag === "path";
+  }
+
+  function identifyTargets(svg, question) {
+    if (!svg || !question || !question.highlight) {
+      return [];
+    }
+    return Array.prototype.filter.call(
+      svg.querySelectorAll(question.highlight),
+      isHighlightableLine
+    );
+  }
+
+  function applyIdentifyHighlight(svg, question) {
+    highlightLines(svg, identifyTargets(svg, question));
   }
 
   function longestLineOfType(svg, type) {
@@ -544,6 +587,9 @@
       attachLinePicker(svg);
     } else {
       svg.classList.remove("is-click-line");
+    }
+    if (question.interaction === "identify-line") {
+      applyIdentifyHighlight(svg, question);
     }
   }
 
@@ -706,7 +752,8 @@
     return questions.filter(function (question) {
       return (
         question.interaction === "multiple-choice" ||
-        question.interaction === "click-line"
+        question.interaction === "click-line" ||
+        question.interaction === "identify-line"
       );
     });
   }
@@ -764,6 +811,9 @@
     var question = currentQuestion();
     eachLiveSvg(function (svg) {
       applyFocus(svg, question);
+      if (question.interaction === "identify-line") {
+        applyIdentifyHighlight(svg, question);
+      }
     });
     updateFullSheetButton();
   }

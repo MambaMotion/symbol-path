@@ -871,8 +871,47 @@ def annotate(sheet: Sheet) -> None:
     sheet.text(note_x + 5.2, note_y, "1", size=TEXT_H, anchor="start")
 
 
+# Stable ids for Game 2 identify-line questions. Regenerating the print
+# must keep these ids so the question bank can highlight the same lines.
+IDENTIFY_LINE_IDS = (
+    ('<line x1="68.000" y1="122.600" x2="220.400" y2="122.600"', "mp-visible-top-front"),
+    ('<line x1="68.000" y1="194.000" x2="220.400" y2="194.000"', "mp-visible-front-bottom"),
+    ('<line x1="93.400" y1="168.600" x2="93.400" y2="194.000"', "mp-hidden-front-bolt"),
+    ('<line x1="279.100" y1="194.000" x2="279.100" y2="168.600"', "mp-hidden-side-bolt"),
+    ('<line x1="87.050" y1="165.400" x2="87.050" y2="197.200"', "mp-center-front-bolt"),
+    ('<line x1="317.200" y1="165.400" x2="317.200" y2="197.200"', "mp-center-side-hole"),
+    ('<line x1="220.400" y1="124.100" x2="220.400" y2="153.600"', "mp-ext-width-right"),
+    ('<line x1="68.000" y1="150.600" x2="140.200" y2="150.600"', "mp-dim-width-a"),
+    ('<line x1="148.200" y1="150.600" x2="220.400" y2="150.600"', "mp-dim-width-b"),
+    ('<polygon points="68.000,150.600 71.600,150.000 71.600,151.200"', "mp-dim-width-arrow-l"),
+    ('<polygon points="220.400,150.600 216.800,151.200 216.800,150.000"', "mp-dim-width-arrow-r"),
+    ('<line x1="66.500" y1="122.600" x2="35.000" y2="122.600"', "mp-ext-height-bottom"),
+    ('<line x1="38.000" y1="21.000" x2="38.000" y2="69.000"', "mp-dim-height-a"),
+    ('<line x1="38.000" y1="74.600" x2="38.000" y2="122.600"', "mp-dim-height-b"),
+    ('<polygon points="38.000,21.000 38.600,24.600 37.400,24.600"', "mp-dim-height-arrow-t"),
+    ('<polygon points="38.000,122.600 37.400,119.000 38.600,119.000"', "mp-dim-height-arrow-b"),
+    ('<line x1="206.552" y1="36.408" x2="224.552" y2="24.408"', "mp-leader-bolts"),
+    ('<line x1="224.552" y1="24.408" x2="232.552" y2="24.408"', "mp-leader-bolts-land"),
+    ('<polygon points="206.552,36.408 209.214,33.912 209.880,34.910"', "mp-leader-bolts-arrow"),
+    ('<line x1="155.413" y1="65.838" x2="248.400" y2="49.838"', "mp-leader-center"),
+    ('<line x1="248.400" y1="49.838" x2="256.400" y2="49.838"', "mp-leader-center-land"),
+    ('<polygon points="155.413,65.838 158.860,64.636 159.063,65.819"', "mp-leader-center-arrow"),
+)
+
+
+def stamp_identify_ids(markup: str) -> str:
+    for needle, line_id in IDENTIFY_LINE_IDS:
+        tagged = needle.replace("<line ", f'<line id="{line_id}" ', 1).replace(
+            "<polygon ", f'<polygon id="{line_id}" ', 1
+        )
+        if needle not in markup:
+            raise RuntimeError(f"Could not stamp identify id {line_id}")
+        markup = markup.replace(needle, tagged, 1)
+    return markup
+
+
 def write_svg(path: Path, sheet: Sheet) -> None:
-    body = "\n    ".join(sheet.parts)
+    body = stamp_identify_ids("\n    ".join(sheet.parts))
     svg = f"""<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="{SHEET_W:.1f}mm" height="{SHEET_H:.1f}mm"
      viewBox="0 0 {SHEET_W:.1f} {SHEET_H:.1f}" role="img"

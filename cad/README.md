@@ -34,3 +34,13 @@ From the repository root:
 ```bash
 python3 cad/pipe_flange.py
 ```
+
+## Locator block
+
+`locator_block.py` builds the stepped locator block, projects the top, front, and right-side views with the CAD kernel, and writes `drawings/locator-block.svg`.
+
+From the repository root:
+
+```bash
+python3 cad/locator_block.py
+```

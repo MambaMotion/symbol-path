@@ -934,9 +934,10 @@ def draw_dimension(
         sheet.polygon(arrowhead((x1, y1), (ux, uy)), "dimension", eid=id_l)
         sheet.polygon(arrowhead((x2, y2), (-ux, -uy)), "dimension", eid=id_r)
         if vertical:
-            # Keep the note on the side toward the part so it does not run
-            # into the neighboring view.
-            sheet.text(mx - 2.4, my + TEXT_H * 0.35, label, anchor="end")
+            # Same note placement as the upright 1/2, turned with the
+            # dimension: 2.2 mm off the line, on the side away from the part.
+            # The text stays horizontal so it reads from the bottom of the sheet.
+            sheet.text(mx + 2.2, my + TEXT_H * 0.35, label, anchor="start")
         else:
             sheet.text(mx, my - 2.2, label)
     else:

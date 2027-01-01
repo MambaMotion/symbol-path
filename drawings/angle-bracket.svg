@@ -86,7 +86,7 @@
     <line id="ab-dim-thick-b" x1="136.200" y1="197.000" x2="136.200" y2="205.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <polygon id="ab-dim-thick-arrow-t" points="136.200,184.300 135.600,180.700 136.800,180.700" fill="#111" stroke="none" data-line-type="dimension" />
     <polygon id="ab-dim-thick-arrow-b" points="136.200,197.000 136.800,200.600 135.600,200.600" fill="#111" stroke="none" data-line-type="dimension" />
-    <text x="133.800" y="191.840" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="end" fill="#111">1/2</text>
+    <text x="138.400" y="191.840" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">1/2</text>
     <line x1="48.000" y1="119.300" x2="48.000" y2="105.800" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="60.700" y1="119.300" x2="60.700" y2="105.800" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="40.000" y1="108.800" x2="48.000" y2="108.800" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />

@@ -28,6 +28,31 @@
     "weld-length-pitch": "Weld length and pitch",
   };
 
+  var LINE_TYPE_LABELS = {
+    visible: "a visible line",
+    hidden: "a hidden line",
+    center: "a center line",
+    dimension: "a dimension line",
+    extension: "an extension line",
+  };
+
+  var CLICK_LINE_TYPES = {
+    visible: true,
+    hidden: true,
+    center: true,
+    dimension: true,
+    extension: true,
+  };
+
+  var FULL_SHEET = { x: 0, y: 0, w: 431.8, h: 279.4 };
+
+  var FOCUS_REGIONS = {
+    "title-block": { x: 226, y: 200, w: 202, h: 76 },
+    "hole-callouts": { x: 28, y: 14, w: 278, h: 148 },
+    views: { x: 28, y: 14, w: 350, h: 190 },
+    full: FULL_SHEET,
+  };
+
   var els = {
     hud: document.getElementById("hud"),
     scoreValue: document.getElementById("score-value"),
@@ -35,6 +60,7 @@
     loadStatus: document.getElementById("load-status"),
     play: document.getElementById("play"),
     drawingHost: document.getElementById("drawing-host"),
+    drawingHint: document.getElementById("drawing-hint"),
     prompt: document.getElementById("prompt"),
     choices: document.getElementById("choices"),
     feedback: document.getElementById("feedback"),
@@ -46,6 +72,7 @@
     enlargeClose: document.getElementById("enlarge-close"),
     enlargeDialog: document.getElementById("enlarge-dialog"),
     enlargeStage: document.getElementById("enlarge-stage"),
+    fullSheetToggle: document.getElementById("full-sheet-toggle"),
     results: document.getElementById("results"),
     resultsScore: document.getElementById("results-score"),
     focusList: document.getElementById("focus-list"),
@@ -108,14 +135,45 @@
     return document.importNode(svg, true);
   }
 
-  function showDrawing(path) {
-    return loadDrawing(path).then(function (markup) {
-      els.drawingHost.replaceChildren(svgFromMarkup(markup));
-    });
-  }
-
   function currentQuestion() {
     return state.round[state.index];
+  }
+
+  function focusRegion(question) {
+    if (!question || state.showFullSheet) {
+      return FULL_SHEET;
+    }
+    return FOCUS_REGIONS[question.focus] || FOCUS_REGIONS.views;
+  }
+
+  function applyFocus(svg, question) {
+    var region = focusRegion(question);
+    svg.setAttribute(
+      "viewBox",
+      region.x + " " + region.y + " " + region.w + " " + region.h
+    );
+  }
+
+  function updateFullSheetButton() {
+    if (!els.fullSheetToggle) {
+      return;
+    }
+    els.fullSheetToggle.textContent = state && state.showFullSheet
+      ? "Show question area"
+      : "Show full sheet";
+  }
+
+  function updateDrawingHint(question) {
+    if (!els.drawingHint) {
+      return;
+    }
+    if (question && question.interaction === "click-line") {
+      els.drawingHint.textContent =
+        "Hover or press a line to highlight it, then click to answer. Show full sheet if you need the rest of the print.";
+    } else {
+      els.drawingHint.textContent =
+        "The print opens on the part this question asks about. Show full sheet to see the whole drawing.";
+    }
   }
 
   function updateHud() {
@@ -150,6 +208,11 @@
 
   function renderChoices(question) {
     els.choices.replaceChildren();
+    if (question.interaction !== "multiple-choice") {
+      els.choices.hidden = true;
+      return;
+    }
+    els.choices.hidden = false;
     shuffle(question.choices).forEach(function (choice) {
       var button = document.createElement("button");
       button.type = "button";
@@ -162,39 +225,363 @@
     });
   }
 
+  function isSelectableLine(el) {
+    if (!el || !el.getAttribute) {
+      return false;
+    }
+    var type = el.getAttribute("data-line-type");
+    if (!CLICK_LINE_TYPES[type]) {
+      return false;
+    }
+    if (el.getAttribute("data-feature") === "hole") {
+      return false;
+    }
+    var tag = el.tagName.toLowerCase();
+    return tag === "line" || tag === "polygon" || tag === "polyline";
+  }
+
+  function selectableLines(svg) {
+    return Array.prototype.filter.call(
+      svg.querySelectorAll("[data-line-type]"),
+      isSelectableLine
+    );
+  }
+
+  function distToSegment(px, py, x1, y1, x2, y2) {
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    var len2 = dx * dx + dy * dy;
+    if (len2 === 0) {
+      return Math.hypot(px - x1, py - y1);
+    }
+    var t = ((px - x1) * dx + (py - y1) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+
+  function parsePoints(points) {
+    return (points || "")
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number)
+      .reduce(function (pairs, value, index, list) {
+        if (index % 2 === 0 && index + 1 < list.length) {
+          pairs.push([value, list[index + 1]]);
+        }
+        return pairs;
+      }, []);
+  }
+
+  function pointInPolygon(px, py, points) {
+    var inside = false;
+    for (var i = 0, j = points.length - 1; i < points.length; j = i, i += 1) {
+      var xi = points[i][0];
+      var yi = points[i][1];
+      var xj = points[j][0];
+      var yj = points[j][1];
+      var intersect =
+        yi > py !== yj > py &&
+        px < ((xj - xi) * (py - yi)) / (yj - yi + 0.0) + xi;
+      if (intersect) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function distToPolygon(px, py, points) {
+    if (points.length < 2) {
+      return Infinity;
+    }
+    if (pointInPolygon(px, py, points)) {
+      return 0;
+    }
+    var best = Infinity;
+    for (var i = 0; i < points.length; i += 1) {
+      var a = points[i];
+      var b = points[(i + 1) % points.length];
+      best = Math.min(best, distToSegment(px, py, a[0], a[1], b[0], b[1]));
+    }
+    return best;
+  }
+
+  function distToElement(el, px, py) {
+    var tag = el.tagName.toLowerCase();
+    if (tag === "line") {
+      return distToSegment(
+        px,
+        py,
+        Number(el.getAttribute("x1")),
+        Number(el.getAttribute("y1")),
+        Number(el.getAttribute("x2")),
+        Number(el.getAttribute("y2"))
+      );
+    }
+    if (tag === "polygon" || tag === "polyline") {
+      return distToPolygon(px, py, parsePoints(el.getAttribute("points")));
+    }
+    return Infinity;
+  }
+
+  function clientToSvg(svg, clientX, clientY) {
+    var ctm = svg.getScreenCTM();
+    if (!ctm) {
+      return null;
+    }
+    var point = svg.createSVGPoint();
+    point.x = clientX;
+    point.y = clientY;
+    return point.matrixTransform(ctm.inverse());
+  }
+
+  function hitTolerance(svg, pointerType) {
+    var pixels = pointerType === "touch" || pointerType === "pen" ? 24 : 12;
+    var ctm = svg.getScreenCTM();
+    var scale = ctm ? Math.hypot(ctm.a, ctm.b) : 1;
+    return pixels / (scale || 1);
+  }
+
+  function nearestLine(svg, clientX, clientY, pointerType) {
+    var point = clientToSvg(svg, clientX, clientY);
+    if (!point) {
+      return null;
+    }
+    var limit = hitTolerance(svg, pointerType);
+    var best = null;
+    var bestDist = Infinity;
+    selectableLines(svg).forEach(function (el) {
+      var dist = distToElement(el, point.x, point.y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = el;
+      }
+    });
+    if (!best || bestDist > limit) {
+      return null;
+    }
+    return best;
+  }
+
+  function clearHighlight(svg) {
+    if (!svg) {
+      return;
+    }
+    svg.querySelectorAll(".line-halo").forEach(function (halo) {
+      halo.remove();
+    });
+    svg.querySelectorAll(".is-line-hot").forEach(function (el) {
+      el.classList.remove("is-line-hot");
+      if (el.hasAttribute("data-orig-stroke")) {
+        el.setAttribute("stroke", el.getAttribute("data-orig-stroke"));
+        el.removeAttribute("data-orig-stroke");
+      }
+      if (el.hasAttribute("data-orig-fill")) {
+        el.setAttribute("fill", el.getAttribute("data-orig-fill"));
+        el.removeAttribute("data-orig-fill");
+      }
+    });
+  }
+
+  function highlightLine(svg, el) {
+    clearHighlight(svg);
+    if (!el) {
+      return;
+    }
+    var halo = el.cloneNode(true);
+    halo.removeAttribute("id");
+    halo.setAttribute("class", "line-halo");
+    halo.setAttribute("pointer-events", "none");
+    halo.removeAttribute("data-line-type");
+    halo.removeAttribute("data-feature");
+    var tag = el.tagName.toLowerCase();
+    if (tag === "polygon") {
+      halo.setAttribute("fill", "#f0b429");
+      halo.setAttribute("stroke", "#f0b429");
+      halo.setAttribute("stroke-width", "1.6");
+      halo.setAttribute("opacity", "0.55");
+    } else {
+      var width = Number(el.getAttribute("stroke-width") || "1");
+      halo.setAttribute("stroke", "#f0b429");
+      halo.setAttribute("stroke-width", String(width + 2.8));
+      halo.setAttribute("opacity", "0.62");
+      halo.setAttribute("fill", "none");
+    }
+    el.parentNode.insertBefore(halo, el);
+    el.classList.add("is-line-hot");
+    if (tag === "polygon") {
+      el.setAttribute("data-orig-fill", el.getAttribute("fill") || "#111");
+      el.setAttribute("fill", "#ffbf1a");
+    } else {
+      el.setAttribute("data-orig-stroke", el.getAttribute("stroke") || "#111");
+      el.setAttribute("stroke", "#ffbf1a");
+    }
+  }
+
+  function longestLineOfType(svg, type) {
+    var best = null;
+    var bestLen = -1;
+    selectableLines(svg).forEach(function (el) {
+      if (el.getAttribute("data-line-type") !== type) {
+        return;
+      }
+      if (el.tagName.toLowerCase() !== "line") {
+        return;
+      }
+      var len = Math.hypot(
+        Number(el.getAttribute("x2")) - Number(el.getAttribute("x1")),
+        Number(el.getAttribute("y2")) - Number(el.getAttribute("y1"))
+      );
+      if (len > bestLen) {
+        bestLen = len;
+        best = el;
+      }
+    });
+    return best;
+  }
+
+  function eachLiveSvg(callback) {
+    var hostSvg = els.drawingHost.querySelector("svg");
+    if (hostSvg) {
+      callback(hostSvg);
+    }
+    var enlargeSvg = els.enlargeStage.querySelector("svg");
+    if (enlargeSvg) {
+      callback(enlargeSvg);
+    }
+  }
+
+  function attachLinePicker(svg) {
+    var pointer = {
+      id: null,
+      startX: 0,
+      startY: 0,
+      moved: false,
+      type: "mouse",
+    };
+
+    svg.addEventListener("pointermove", function (event) {
+      if (!state || state.answered || currentQuestion().interaction !== "click-line") {
+        return;
+      }
+      if (event.pointerType === "mouse") {
+        highlightLine(svg, nearestLine(svg, event.clientX, event.clientY, "mouse"));
+        return;
+      }
+      if (pointer.id === event.pointerId) {
+        var dist = Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY);
+        if (dist > 14) {
+          pointer.moved = true;
+          clearHighlight(svg);
+        } else {
+          highlightLine(
+            svg,
+            nearestLine(svg, event.clientX, event.clientY, event.pointerType)
+          );
+        }
+      }
+    });
+
+    svg.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "mouse" && state && !state.answered) {
+        clearHighlight(svg);
+      }
+    });
+
+    svg.addEventListener("pointerdown", function (event) {
+      if (!state || state.answered || currentQuestion().interaction !== "click-line") {
+        return;
+      }
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
+      pointer.id = event.pointerId;
+      pointer.startX = event.clientX;
+      pointer.startY = event.clientY;
+      pointer.moved = false;
+      pointer.type = event.pointerType;
+      highlightLine(
+        svg,
+        nearestLine(svg, event.clientX, event.clientY, event.pointerType)
+      );
+    });
+
+    svg.addEventListener("pointerup", function (event) {
+      if (!state || currentQuestion().interaction !== "click-line") {
+        return;
+      }
+      if (pointer.id !== event.pointerId) {
+        return;
+      }
+      var moved = pointer.moved;
+      pointer.id = null;
+      if (state.answered || moved) {
+        if (!state.answered) {
+          clearHighlight(svg);
+        }
+        return;
+      }
+      var line = nearestLine(svg, event.clientX, event.clientY, event.pointerType);
+      if (!line) {
+        clearHighlight(svg);
+        return;
+      }
+      answerClickLine(line.getAttribute("data-line-type"), line, svg);
+    });
+
+    svg.addEventListener("pointercancel", function () {
+      pointer.id = null;
+      if (state && !state.answered) {
+        clearHighlight(svg);
+      }
+    });
+  }
+
+  function prepareSvg(svg, question, interactive) {
+    applyFocus(svg, question);
+    clearHighlight(svg);
+    if (interactive && question.interaction === "click-line") {
+      svg.classList.add("is-click-line");
+      attachLinePicker(svg);
+    } else {
+      svg.classList.remove("is-click-line");
+    }
+  }
+
+  function showDrawing(question) {
+    return loadDrawing(question.drawing).then(function (markup) {
+      var svg = svgFromMarkup(markup);
+      prepareSvg(svg, question, true);
+      els.drawingHost.replaceChildren(svg);
+      els.drawingHost.classList.toggle(
+        "is-clickable",
+        question.interaction === "click-line"
+      );
+      updateDrawingHint(question);
+      updateFullSheetButton();
+    });
+  }
+
   function showQuestion() {
     var question = currentQuestion();
     state.answered = false;
+    state.showFullSheet = false;
     els.feedback.hidden = true;
     els.feedback.replaceChildren();
     els.nextButton.hidden = true;
     els.prompt.textContent = question.prompt;
     updateHud();
     renderChoices(question);
-    return showDrawing(question.drawing).then(function () {
-      els.prompt.scrollIntoView({ behavior: "smooth", block: "start" });
+    return showDrawing(question).then(function () {
+      els.drawingHost.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
-  function answerQuestion(choice, button) {
-    if (state.answered) {
-      return;
-    }
-    state.answered = true;
+  function finishAnswer(correct, chosenLabel) {
     var question = currentQuestion();
-    var correct = choice === question.answer;
-    var buttons = els.choices.querySelectorAll(".choice");
-    buttons.forEach(function (choiceButton) {
-      choiceButton.disabled = true;
-      if (choiceButton.textContent === question.answer) {
-        choiceButton.classList.add("is-correct");
-      }
-    });
     if (!correct) {
-      button.classList.add("is-wrong");
       state.missed.push({
         question: question,
-        chosen: choice,
+        chosen: chosenLabel,
       });
     } else {
       state.score += 1;
@@ -217,7 +604,49 @@
     }
     updateHud();
     els.nextButton.hidden = false;
-    els.nextButton.focus();
+    els.nextButton.focus({ preventScroll: true });
+  }
+
+  function answerQuestion(choice, button) {
+    if (state.answered) {
+      return;
+    }
+    state.answered = true;
+    var question = currentQuestion();
+    var correct = choice === question.answer;
+    var buttons = els.choices.querySelectorAll(".choice");
+    buttons.forEach(function (choiceButton) {
+      choiceButton.disabled = true;
+      if (choiceButton.textContent === question.answer) {
+        choiceButton.classList.add("is-correct");
+      }
+    });
+    if (!correct) {
+      button.classList.add("is-wrong");
+    }
+    finishAnswer(correct, choice);
+  }
+
+  function answerClickLine(lineType, line, svg) {
+    if (state.answered) {
+      return;
+    }
+    state.answered = true;
+    var question = currentQuestion();
+    var correct = lineType === question.targetLineType;
+    var chosenLabel = LINE_TYPE_LABELS[lineType] || lineType;
+    eachLiveSvg(function (liveSvg) {
+      if (correct) {
+        var match =
+          liveSvg === svg
+            ? line
+            : longestLineOfType(liveSvg, question.targetLineType);
+        highlightLine(liveSvg, match);
+      } else {
+        highlightLine(liveSvg, longestLineOfType(liveSvg, question.targetLineType));
+      }
+    });
+    finishAnswer(correct, chosenLabel);
   }
 
   function topicSummary() {
@@ -273,10 +702,17 @@
     els.results.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function startRound(questions) {
-    var pool = questions.filter(function (question) {
-      return question.interaction === "multiple-choice";
+  function playableQuestions(questions) {
+    return questions.filter(function (question) {
+      return (
+        question.interaction === "multiple-choice" ||
+        question.interaction === "click-line"
+      );
     });
+  }
+
+  function startRound(questions) {
+    var pool = playableQuestions(questions);
     var size = Math.min(roundSize, pool.length);
     state = {
       round: shuffle(pool).slice(0, size),
@@ -286,6 +722,7 @@
       askedByTopic: {},
       missedByTopic: {},
       answered: false,
+      showFullSheet: false,
     };
     els.results.hidden = true;
     els.play.hidden = false;
@@ -323,12 +760,25 @@
     }
   }
 
+  function refreshFramedDrawings() {
+    var question = currentQuestion();
+    eachLiveSvg(function (svg) {
+      applyFocus(svg, question);
+    });
+    updateFullSheetButton();
+  }
+
   function openEnlargeDialog() {
     var svg = els.drawingHost.querySelector("svg");
     if (!svg) {
       return;
     }
-    els.enlargeStage.replaceChildren(svg.cloneNode(true));
+    var clone = svg.cloneNode(true);
+    clone.querySelectorAll(".line-halo").forEach(function (halo) {
+      halo.remove();
+    });
+    prepareSvg(clone, currentQuestion(), true);
+    els.enlargeStage.replaceChildren(clone);
     if (typeof els.enlargeDialog.showModal === "function") {
       els.enlargeDialog.showModal();
     }
@@ -339,6 +789,13 @@
   els.enlargeOpen.addEventListener("click", openEnlargeDialog);
   els.enlargeClose.addEventListener("click", function () {
     els.enlargeDialog.close();
+  });
+  els.fullSheetToggle.addEventListener("click", function () {
+    if (!state) {
+      return;
+    }
+    state.showFullSheet = !state.showFullSheet;
+    refreshFramedDrawings();
   });
   els.retryMissed.addEventListener("click", function () {
     startMissedRound();

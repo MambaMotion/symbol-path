@@ -50,7 +50,7 @@ body {
 }
 
 .app {
-  width: min(72rem, 100%);
+  width: min(88rem, 100%);
   margin: 0 auto;
   padding: 1rem 1rem 2.5rem;
 }
@@ -129,8 +129,20 @@ h1 {
 
 .drawing-frame svg {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: min(62vh, 38rem);
+  margin: 0 auto;
+}
+
+.drawing-frame.is-clickable svg,
+.enlarge-stage svg.is-click-line {
+  cursor: crosshair;
+}
+
+.line-halo {
+  pointer-events: none;
 }
 
 .drawing-tools {
@@ -356,13 +368,12 @@ h1 {
 
 @media (min-width: 64rem) {
   .play {
-    grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.9fr);
+    grid-template-columns: 1fr;
     align-items: start;
   }
 
   .question-panel {
-    position: sticky;
-    top: 0.75rem;
+    position: static;
   }
 }
 

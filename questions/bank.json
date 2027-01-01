@@ -7,7 +7,7 @@
     },
     "angle-bracket": {
       "drawing": "drawings/angle-bracket.svg",
-      "approved": false
+      "approved": true
     }
   },
   "questions": [

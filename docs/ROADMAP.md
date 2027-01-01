@@ -49,8 +49,8 @@ In progress on the Mounting Plate. Sample identify-line, definition, hole-callou
 - Add hole-callout and title-block follow-up questions within Game 2.
 
 ## Phase 7 — Remaining parts
-In progress. The Angle Bracket print (SP-102) is ready for Jacob to review. Sample Angle Bracket questions are in the bank and stay out of live rounds until that drawing is approved.
-- Model, export, annotate, tag, and review the remaining parts: Angle Bracket, Pipe Flange, Locator Block, Flanged Hub, Drive Shaft, and Tie Bar.
+In progress. The Mounting Plate and the Angle Bracket are approved and in live rounds. Five parts remain: Pipe Flange, Locator Block, Flanged Hub, Drive Shaft, and Tie Bar.
+- Model, export, annotate, tag, and review the remaining parts: Pipe Flange, Locator Block, Flanged Hub, Drive Shaft, and Tie Bar.
 - Include the advanced lines (phantom, cutting-plane, section, long break, short break) on the parts where they naturally belong.
 - Add each part to Game 1's rotation as its drawing passes review (Game 1 rotates through all seven parts).
 - Add click, identify, and define questions for the advanced lines.

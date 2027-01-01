@@ -530,27 +530,6 @@ def _assert_center_crossings(
             raise RuntimeError(f"Center line does not cross {point:.2f}")
 
 
-def hole_center_dashes(
-    center: float,
-    half_extent: float,
-) -> tuple[float, float, list[tuple[float, float]]]:
-    """Short dash on the hole center, long dashes across the hole outline."""
-    half = CENTER_SHORT / 2.0
-    gap = CENTER_GAP
-    start = center - half_extent - CENTER_OVER
-    end = center + half_extent + CENTER_OVER
-    dashes = [
-        (start, center - half - gap),
-        (center - half, center + half),
-        (center + half + gap, end),
-    ]
-    _assert_center_crossings(dashes, [center - half_extent, center + half_extent])
-    for dash_a, dash_b in dashes:
-        if dash_b - dash_a > CENTER_LONG + 0.05:
-            raise RuntimeError("Hole center dash reads as a solid line")
-    return start, end, dashes
-
-
 def axis_center_dashes(
     start: float,
     end: float,
@@ -706,54 +685,72 @@ def draw_projected_view(
         sheet.circle(cx, cy, circ.r * MM, "hidden", feature="hole" if holes else None)
 
 
-def draw_center_mark(sheet: Sheet, cx: float, cy: float, radius: float, eid: str | None = None) -> None:
-    """Small + of short dashes, with long dashes crossing the circle outline."""
-    start, end, dashes = hole_center_dashes(0.0, radius)
-    pattern = _dasharray(end - start, [(a - start, b - start) for a, b in dashes])
-    sheet.line(cx + start, cy, cx + end, cy, "center", dash=pattern, eid=eid)
-    sheet.line(cx, cy + start, cx, cy + end, "center", dash=pattern)
-
-
-def draw_radial_mark(
+def draw_radial_center_line(
     sheet: Sheet,
     cx: float,
     cy: float,
     hx: float,
     hy: float,
     hole_r: float,
+    *,
+    extend_to: float | None = None,
+    protected_extra: list[float] | None = None,
+    eid: str | None = None,
 ) -> None:
-    """Radial center mark at one bolt hole, broken at the hole-center cross.
+    """One radial center line through a bolt hole.
 
-    The hole keeps its own short-dash +. The radial line crosses the hole
-    outline on both sides and stops about 1/8 in past the outer outline.
+    A short dash sits on the hole center, where the line crosses the bolt
+    circle. Long dashes cross the hole outline with no gap and end about
+    1/8 in past the hole. When this line also locates the angle dimension,
+    it continues in the same pattern and stops about 1/8 in past the arc.
+    Distances in `extend_to` and `protected_extra` are measured from the
+    flange center.
     """
     angle = math.atan2(hy - cy, hx - cx)
     ux, uy = math.cos(angle), math.sin(angle)
     hole_dist = math.hypot(hx - cx, hy - cy)
-    inner_end = hole_dist - 4.2
-    outer_start = hole_dist + 4.2
-    inner_start = hole_dist - hole_r - CENTER_OVER
-    outer_end = hole_dist + hole_r + CENTER_OVER
-    # Inner stub crosses the inner hole outline. Outer stub crosses the outer outline.
-    for a, b, outline in (
-        (inner_start, inner_end, hole_dist - hole_r),
-        (outer_start, outer_end, hole_dist + hole_r),
-    ):
-        length = b - a
-        # A short radial stub still alternates: long dash, gap, short dash.
-        dash = max(2.4, length - CENTER_GAP - 2.2)
-        short = length - dash - CENTER_GAP
-        pattern = f"{dash:.2f} {CENTER_GAP:.2f} {short:.2f}"
-        if not (a - 0.05 <= outline <= b + 0.05):
-            raise RuntimeError("Radial center mark misses the hole outline")
-        sheet.line(
-            cx + a * ux,
-            cy + a * uy,
-            cx + b * ux,
-            cy + b * uy,
-            "center",
-            dash=pattern,
-        )
+    half = CENTER_SHORT / 2.0
+    gap = CENTER_GAP
+    start = hole_dist - hole_r - CENTER_OVER
+    mark_end = hole_dist + hole_r + CENTER_OVER
+    end = mark_end if extend_to is None else extend_to
+    if end < mark_end - 0.05:
+        raise RuntimeError("Radial center line ends before the hole mark")
+    dashes = [
+        (start, hole_dist - half - gap),
+        (hole_dist - half, hole_dist + half),
+    ]
+    cursor = hole_dist + half + gap
+    protected = [hole_dist - hole_r, hole_dist, hole_dist + hole_r]
+    if extend_to is None:
+        dashes.append((cursor, mark_end))
+    else:
+        # Continue past the hole in long-short-long order, with a short dash
+        # between the hole, the outside diameter, and the angle arc.
+        remaining_targets = sorted(protected_extra or [])
+        while end - cursor > CENTER_LONG + gap + CENTER_SHORT + gap + 2.0:
+            dashes.append((cursor, cursor + CENTER_LONG))
+            cursor = cursor + CENTER_LONG + gap
+            dashes.append((cursor, cursor + CENTER_SHORT))
+            cursor = cursor + CENTER_SHORT + gap
+        if end - cursor < 2.0:
+            raise RuntimeError("Radial extension does not close on a dash")
+        dashes.append((cursor, end))
+        protected.extend(remaining_targets)
+    _assert_center_crossings(dashes, protected)
+    for dash_a, dash_b in dashes:
+        if dash_b - dash_a > CENTER_LONG + 0.05:
+            raise RuntimeError("Radial center dash reads as a solid line")
+    pattern = _dasharray(end - start, [(a - start, b - start) for a, b in dashes])
+    sheet.line(
+        cx + start * ux,
+        cy + start * uy,
+        cx + end * ux,
+        cy + end * uy,
+        "center",
+        dash=pattern,
+        eid=eid,
+    )
 
 
 def draw_axis_line(
@@ -1029,16 +1026,32 @@ def annotate(sheet: Sheet) -> None:
         eid="pf-center-top-axis",
     )
 
+    # One radial center line per bolt hole. The lower-right line continues
+    # out to the 45° dimension. The other three stop past the hole.
+    arc_r = od_r + 10.0
     for index, (hx, hy) in enumerate(hole_centers()):
         sx, sy = map_top(hx, hy)
-        draw_center_mark(
-            sheet,
-            sx,
-            sy,
-            hole_r,
-            eid="pf-center-hole" if index == 0 else None,
-        )
-        draw_radial_mark(sheet, cx, cy, sx, sy, hole_r)
+        if index == 3:
+            draw_radial_center_line(
+                sheet,
+                cx,
+                cy,
+                sx,
+                sy,
+                hole_r,
+                extend_to=arc_r + EXT_OVER,
+                protected_extra=[od_r, arc_r],
+            )
+        else:
+            draw_radial_center_line(
+                sheet,
+                cx,
+                cy,
+                sx,
+                sy,
+                hole_r,
+                eid="pf-center-hole" if index == 0 else None,
+            )
 
     draw_cutting_plane(sheet, cx, cy, od_r)
 
@@ -1053,9 +1066,9 @@ def annotate(sheet: Sheet) -> None:
         eid="pf-center-section-axis",
     )
 
-    # Right-view center lines: axis, mid-thickness, and the two hole rows.
+    # Right-view center lines: the vertical bore axis and the bolt-hole rows.
+    # The flange axis is vertical in this view, so there is no mid-thickness line.
     right_cx = (right_left + right_right) / 2.0
-    mid_z = FRONT_BOTTOM - (THICKNESS / 2.0) * MM
     draw_axis_line(
         sheet,
         right_cx,
@@ -1063,14 +1076,6 @@ def annotate(sheet: Sheet) -> None:
         right_cx,
         FRONT_BOTTOM + CENTER_OVER,
         [(right_cx, front_top), (right_cx, FRONT_BOTTOM)],
-    )
-    draw_axis_line(
-        sheet,
-        right_left - CENTER_OVER,
-        mid_z,
-        right_right + CENTER_OVER,
-        mid_z,
-        [(right_left, mid_z), (right_right, mid_z)],
     )
     hole_ys = sorted({round(y, 4) for _x, y in hole_centers()})
     for hy in hole_ys:
@@ -1134,7 +1139,6 @@ def annotate(sheet: Sheet) -> None:
     # lower-right hole so the note stays clear of the top border.
     hole_x, hole_y = hole_centers()[3]
     hsx, hsy = map_top(hole_x, hole_y)
-    arc_r = od_r + 10.0
     draw_axis_line(
         sheet,
         cx,
@@ -1144,14 +1148,6 @@ def annotate(sheet: Sheet) -> None:
         [],
     )
     angle = math.atan2(hsy - cy, hsx - cx)
-    draw_axis_line(
-        sheet,
-        cx + (bc_r + hole_r + CENTER_OVER + CENTER_GAP) * math.cos(angle),
-        cy + (bc_r + hole_r + CENTER_OVER + CENTER_GAP) * math.sin(angle),
-        cx + (arc_r + EXT_OVER) * math.cos(angle),
-        cy + (arc_r + EXT_OVER) * math.sin(angle),
-        [],
-    )
     a0 = math.pi / 2.0
     a1 = angle
     steps = 16

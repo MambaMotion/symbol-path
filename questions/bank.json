@@ -360,6 +360,758 @@
       "prompt": "Click an extension line on this print.",
       "answer": "An extension line",
       "explanation": "An extension line is a thin line that extends from the object to show where a dimension starts and ends."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-visible-top",
+      "topic": "visible-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-visible-top-front\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Visible line",
+      "choices": [
+        "Visible line",
+        "Hidden line",
+        "Center line",
+        "Phantom line"
+      ],
+      "explanation": "A visible line is a thick line that defines the shape and shows the outline and edges of an object."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-visible-front",
+      "topic": "visible-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-visible-front-bottom\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Visible line",
+      "choices": [
+        "Visible line",
+        "Hidden line",
+        "Dimension line",
+        "Cutting-plane line"
+      ],
+      "explanation": "Visible lines are the thick outlines of the plate and the edges you can see in each view."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-hidden-front",
+      "topic": "hidden-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-hidden-front-bolt\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Hidden line",
+      "choices": [
+        "Hidden line",
+        "Visible line",
+        "Center line",
+        "Phantom line"
+      ],
+      "explanation": "A hidden line is a thin dashed line that shows features hidden from view."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-hidden-side",
+      "topic": "hidden-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-hidden-side-bolt\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Hidden line",
+      "choices": [
+        "Hidden line",
+        "Center line",
+        "Section line",
+        "Cutting-plane line"
+      ],
+      "explanation": "The thin dashed lines in the front and side views show the holes that are hidden from those views."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-center-front",
+      "topic": "center-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-center-front-bolt\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Center line",
+      "choices": [
+        "Center line",
+        "Hidden line",
+        "Phantom line",
+        "Extension line"
+      ],
+      "explanation": "A center line is a thin line of alternating long and short dashes that locates the centers of arcs and circles."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-center-side",
+      "topic": "center-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-center-side-hole\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Center line",
+      "choices": [
+        "Center line",
+        "Visible line",
+        "Phantom line",
+        "Hidden line"
+      ],
+      "explanation": "Center lines locate the centers of the holes in the front and side views."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-dimension-width",
+      "topic": "dimension-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-dim-width-a\"], [id=\"mp-dim-width-b\"], [id=\"mp-dim-width-arrow-l\"], [id=\"mp-dim-width-arrow-r\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Dimension line",
+      "choices": [
+        "Dimension line",
+        "Extension line",
+        "Leader line",
+        "Visible line"
+      ],
+      "explanation": "A dimension line is a thin line that shows the size or location of a feature, with the measurement placed in it."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-dimension-height",
+      "topic": "dimension-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-dim-height-a\"], [id=\"mp-dim-height-b\"], [id=\"mp-dim-height-arrow-t\"], [id=\"mp-dim-height-arrow-b\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Dimension line",
+      "choices": [
+        "Dimension line",
+        "Extension line",
+        "Center line",
+        "Leader line"
+      ],
+      "explanation": "Dimension lines are the thin lines with arrowheads that carry the size of a feature."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-extension-width",
+      "topic": "extension-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-ext-width-right\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Extension line",
+      "choices": [
+        "Extension line",
+        "Dimension line",
+        "Center line",
+        "Leader line"
+      ],
+      "explanation": "An extension line is a thin line that extends from the object to show where a dimension starts and ends."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-extension-height",
+      "topic": "extension-lines",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"mp-ext-height-bottom\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Extension line",
+      "choices": [
+        "Extension line",
+        "Visible line",
+        "Dimension line",
+        "Hidden line"
+      ],
+      "explanation": "Extension lines run from the part, with a small gap, out to the dimension line."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-leader-bolts",
+      "topic": "leader-lines",
+      "interaction": "identify-line",
+      "focus": "hole-callouts",
+      "highlight": "[id=\"mp-leader-bolts\"], [id=\"mp-leader-bolts-land\"], [id=\"mp-leader-bolts-arrow\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Leader line",
+      "choices": [
+        "Leader line",
+        "Dimension line",
+        "Extension line",
+        "Visible line"
+      ],
+      "explanation": "A leader is a thin line with an arrowhead that calls out a specific feature or note."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-identify-leader-center-hole",
+      "topic": "leader-lines",
+      "interaction": "identify-line",
+      "focus": "hole-callouts",
+      "highlight": "[id=\"mp-leader-center\"], [id=\"mp-leader-center-land\"], [id=\"mp-leader-center-arrow\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Leader line",
+      "choices": [
+        "Leader line",
+        "Dimension line",
+        "Center line",
+        "Phantom line"
+      ],
+      "explanation": "The leader from the center hole points to the ⌀1 callout."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-visible-name",
+      "topic": "visible-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thick line that defines the shape and shows the outline and edges of an object.",
+      "answer": "Visible line",
+      "choices": [
+        "Visible line",
+        "Hidden line",
+        "Cutting-plane line",
+        "Short break line"
+      ],
+      "explanation": "A visible line is a thick line that defines the shape and shows the outline and edges of an object."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-visible-text",
+      "topic": "visible-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a visible line?",
+      "answer": "Thick line that defines the shape and shows the outline and edges of an object.",
+      "choices": [
+        "Thick line that defines the shape and shows the outline and edges of an object.",
+        "Thin dashed line that shows features hidden from view.",
+        "Thick line with arrows at its ends that shows where a part is cut to reveal internal features.",
+        "Thick wavy freehand line used to show a short break in a part."
+      ],
+      "explanation": "A visible line is a thick line that defines the shape and shows the outline and edges of an object."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-hidden-name",
+      "topic": "hidden-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thin dashed line that shows features hidden from view.",
+      "answer": "Hidden line",
+      "choices": [
+        "Hidden line",
+        "Center line",
+        "Phantom line",
+        "Visible line"
+      ],
+      "explanation": "A hidden line is a thin dashed line that shows features hidden from view."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-hidden-text",
+      "topic": "hidden-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a hidden line?",
+      "answer": "Thin dashed line that shows features hidden from view.",
+      "choices": [
+        "Thin dashed line that shows features hidden from view.",
+        "Thin line of alternating long and short dashes that locates the centers of arcs and circles.",
+        "Thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details.",
+        "Thick line that defines the shape and shows the outline and edges of an object."
+      ],
+      "explanation": "A hidden line is a thin dashed line that shows features hidden from view."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-center-name",
+      "topic": "center-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thin line of alternating long and short dashes that locates the centers of arcs and circles.",
+      "answer": "Center line",
+      "choices": [
+        "Center line",
+        "Phantom line",
+        "Hidden line",
+        "Long break line"
+      ],
+      "explanation": "A center line is a thin line of alternating long and short dashes that locates the centers of arcs and circles."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-center-text",
+      "topic": "center-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a center line?",
+      "answer": "Thin line of alternating long and short dashes that locates the centers of arcs and circles.",
+      "choices": [
+        "Thin line of alternating long and short dashes that locates the centers of arcs and circles.",
+        "Thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details.",
+        "Thin dashed line that shows features hidden from view.",
+        "Thin line with zigzags used to shorten a long part on the drawing."
+      ],
+      "explanation": "A center line is a thin line of alternating long and short dashes that locates the centers of arcs and circles."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-dimension-name",
+      "topic": "dimension-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thin line that shows the size or location of a feature, with the measurement placed in it.",
+      "answer": "Dimension line",
+      "choices": [
+        "Dimension line",
+        "Extension line",
+        "Leader line",
+        "Visible line"
+      ],
+      "explanation": "A dimension line is a thin line that shows the size or location of a feature, with the measurement placed in it."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-dimension-text",
+      "topic": "dimension-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a dimension line?",
+      "answer": "Thin line that shows the size or location of a feature, with the measurement placed in it.",
+      "choices": [
+        "Thin line that shows the size or location of a feature, with the measurement placed in it.",
+        "Thin line that extends from the object to show where a dimension starts and ends.",
+        "Thin line with an arrowhead that calls out a specific feature or note.",
+        "Thick line that defines the shape and shows the outline and edges of an object."
+      ],
+      "explanation": "A dimension line is a thin line that shows the size or location of a feature, with the measurement placed in it."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-extension-name",
+      "topic": "extension-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thin line that extends from the object to show where a dimension starts and ends.",
+      "answer": "Extension line",
+      "choices": [
+        "Extension line",
+        "Dimension line",
+        "Center line",
+        "Leader line"
+      ],
+      "explanation": "A extension line is a thin line that extends from the object to show where a dimension starts and ends."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-extension-text",
+      "topic": "extension-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a extension line?",
+      "answer": "Thin line that extends from the object to show where a dimension starts and ends.",
+      "choices": [
+        "Thin line that extends from the object to show where a dimension starts and ends.",
+        "Thin line that shows the size or location of a feature, with the measurement placed in it.",
+        "Thin line of alternating long and short dashes that locates the centers of arcs and circles.",
+        "Thin line with an arrowhead that calls out a specific feature or note."
+      ],
+      "explanation": "A extension line is a thin line that extends from the object to show where a dimension starts and ends."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-leader-name",
+      "topic": "leader-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thin line with an arrowhead that calls out a specific feature or note.",
+      "answer": "Leader line",
+      "choices": [
+        "Leader line",
+        "Dimension line",
+        "Cutting-plane line",
+        "Extension line"
+      ],
+      "explanation": "A leader line is a thin line with an arrowhead that calls out a specific feature or note."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-leader-text",
+      "topic": "leader-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a leader line?",
+      "answer": "Thin line with an arrowhead that calls out a specific feature or note.",
+      "choices": [
+        "Thin line with an arrowhead that calls out a specific feature or note.",
+        "Thin line that shows the size or location of a feature, with the measurement placed in it.",
+        "Thick line with arrows at its ends that shows where a part is cut to reveal internal features.",
+        "Thin line that extends from the object to show where a dimension starts and ends."
+      ],
+      "explanation": "A leader line is a thin line with an arrowhead that calls out a specific feature or note."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-cutting-plane-name",
+      "topic": "cutting-plane-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thick line with arrows at its ends that shows where a part is cut to reveal internal features.",
+      "answer": "Cutting-plane line",
+      "choices": [
+        "Cutting-plane line",
+        "Visible line",
+        "Phantom line",
+        "Section line"
+      ],
+      "explanation": "A cutting-plane line is a thick line with arrows at its ends that shows where a part is cut to reveal internal features."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-cutting-plane-text",
+      "topic": "cutting-plane-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a cutting-plane line?",
+      "answer": "Thick line with arrows at its ends that shows where a part is cut to reveal internal features.",
+      "choices": [
+        "Thick line with arrows at its ends that shows where a part is cut to reveal internal features.",
+        "Thick line that defines the shape and shows the outline and edges of an object.",
+        "Thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details.",
+        "Thin lines drawn at an angle on the cut surface to identify internal features."
+      ],
+      "explanation": "A cutting-plane line is a thick line with arrows at its ends that shows where a part is cut to reveal internal features."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-section-name",
+      "topic": "section-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thin lines drawn at an angle on the cut surface to identify internal features.",
+      "answer": "Section line",
+      "choices": [
+        "Section line",
+        "Hidden line",
+        "Visible line",
+        "Cutting-plane line"
+      ],
+      "explanation": "Section lines are thin lines drawn at an angle on the cut surface to identify internal features."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-section-text",
+      "topic": "section-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a section line?",
+      "answer": "Thin lines drawn at an angle on the cut surface to identify internal features.",
+      "choices": [
+        "Thin lines drawn at an angle on the cut surface to identify internal features.",
+        "Thin dashed line that shows features hidden from view.",
+        "Thick line that defines the shape and shows the outline and edges of an object.",
+        "Thick line with arrows at its ends that shows where a part is cut to reveal internal features."
+      ],
+      "explanation": "Section lines are thin lines drawn at an angle on the cut surface to identify internal features."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-long-break-name",
+      "topic": "break-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thin line with zigzags used to shorten a long part on the drawing.",
+      "answer": "Long break line",
+      "choices": [
+        "Long break line",
+        "Short break line",
+        "Center line",
+        "Hidden line"
+      ],
+      "explanation": "A long break line is a thin line with zigzags used to shorten a long part on the drawing."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-long-break-text",
+      "topic": "break-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a long break line?",
+      "answer": "Thin line with zigzags used to shorten a long part on the drawing.",
+      "choices": [
+        "Thin line with zigzags used to shorten a long part on the drawing.",
+        "Thick wavy freehand line used to show a short break in a part.",
+        "Thin line of alternating long and short dashes that locates the centers of arcs and circles.",
+        "Thin dashed line that shows features hidden from view."
+      ],
+      "explanation": "A long break line is a thin line with zigzags used to shorten a long part on the drawing."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-short-break-name",
+      "topic": "break-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thick wavy freehand line used to show a short break in a part.",
+      "answer": "Short break line",
+      "choices": [
+        "Short break line",
+        "Long break line",
+        "Visible line",
+        "Section line"
+      ],
+      "explanation": "A short break line is a thick wavy freehand line used to show a short break in a part."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-short-break-text",
+      "topic": "break-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a short break line?",
+      "answer": "Thick wavy freehand line used to show a short break in a part.",
+      "choices": [
+        "Thick wavy freehand line used to show a short break in a part.",
+        "Thin line with zigzags used to shorten a long part on the drawing.",
+        "Thick line that defines the shape and shows the outline and edges of an object.",
+        "Thin lines drawn at an angle on the cut surface to identify internal features."
+      ],
+      "explanation": "A short break line is a thick wavy freehand line used to show a short break in a part."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-phantom-name",
+      "topic": "phantom-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which line matches this definition? Thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details.",
+      "answer": "Phantom line",
+      "choices": [
+        "Phantom line",
+        "Center line",
+        "Hidden line",
+        "Cutting-plane line"
+      ],
+      "explanation": "A phantom line is a thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-define-phantom-text",
+      "topic": "phantom-lines",
+      "interaction": "multiple-choice",
+      "focus": "views",
+      "prompt": "Which definition matches a phantom line?",
+      "answer": "Thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details.",
+      "choices": [
+        "Thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details.",
+        "Thin line of alternating long and short dashes that locates the centers of arcs and circles.",
+        "Thin dashed line that shows features hidden from view.",
+        "Thick line with arrows at its ends that shows where a part is cut to reveal internal features."
+      ],
+      "explanation": "A phantom line is a thin line of alternating one long and two short dashes that shows alternate positions of moving parts, adjacent parts, or repeated details."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-drawn-by",
+      "topic": "title-identification",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "Who drew this print?",
+      "answer": "SP",
+      "choices": [
+        "SP",
+        "JM",
+        "A36",
+        "1 OF 1"
+      ],
+      "explanation": "The DRAWN BY field in the title block reads SP."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-date",
+      "topic": "title-identification",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "What date is listed on this print?",
+      "answer": "2026-12-31",
+      "choices": [
+        "2026-12-31",
+        "2026-12-13",
+        "2025-12-31",
+        "SP-101"
+      ],
+      "explanation": "The DATE field in the title block reads 2026-12-31."
+    },
+    {
+      "status": "sample",
+      "game": 2,
+      "part": "mounting-plate",
+      "symbol": null,
+      "drawing": "drawings/mounting-plate.svg",
+      "id": "mp-sample-center-hole-count",
+      "topic": "hole-count",
+      "interaction": "multiple-choice",
+      "focus": "hole-callouts",
+      "prompt": "The callout ⌀1 has no hole count. How many holes does it specify?",
+      "answer": "1",
+      "choices": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "explanation": "A callout with no count refers to the one hole its leader points to."
     }
   ]
 }

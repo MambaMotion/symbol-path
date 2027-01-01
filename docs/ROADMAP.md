@@ -43,6 +43,7 @@ In progress on the Mounting Plate. Sample click-line questions are in the bank f
 - Questions for visible, hidden, center, dimension, and extension lines.
 
 ## Phase 6 — Game 2: "What type of line is highlighted?"
+In progress on the Mounting Plate. Sample identify-line, definition, hole-callout, and title-block questions are in the bank for Jacob to review. Identifying phantom, cutting-plane, section, and break lines on a print waits for Phase 7 parts that contain them.
 - Highlight a line and ask for its type, with wrong answers drawn from the full alphabet of lines.
 - Use the finalized definitions.
 - Add hole-callout and title-block follow-up questions within Game 2.

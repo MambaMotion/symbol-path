@@ -2,7 +2,7 @@
 
 Plain question-bank files for Symbol Path. The game page loads `bank.json`. Nothing is saved after the page closes.
 
-Each question is one object. The game plays `multiple-choice` and `click-line` questions in one mixed stream. Highlighted-line questions can be added later with `identify-line`.
+Each question is one object. The game plays `multiple-choice`, `click-line`, and `identify-line` questions in one mixed stream.
 
 ## Fields
 
@@ -15,20 +15,17 @@ Each question is one object. The game plays `multiple-choice` and `click-line` q
 | `part` | Part id, such as `mounting-plate`. Use `null` when a question is about a symbol instead of a part. |
 | `symbol` | Weld-symbol id for Game 3. Use `null` when the question is not about a weld symbol. |
 | `drawing` | Path to the SVG print, such as `drawings/mounting-plate.svg` |
-| `interaction` | How the student answers. Current values: `multiple-choice` and `click-line`. Later value: `identify-line` (Game 2). |
+| `interaction` | How the student answers. Current values: `multiple-choice`, `click-line`, and `identify-line`. |
 | `focus` | Named drawing area opened for the question: `title-block`, `hole-callouts`, `views`, or `full`. |
 | `prompt` | The question text |
 | `answer` | The correct answer |
 | `choices` | Wrong-answer choices plus the correct answer, for multiple choice |
 | `targetLineType` | For `click-line`, the line type the student must click, such as `"hidden"` |
+| `highlight` | For `identify-line`, a selector for the tagged SVG element or elements that make up the one highlighted line |
 | `explanation` | One sentence shown after a wrong answer |
 
-## Later interaction fields
-
-- `identify-line`: add `highlight`, a selector or line id for the tagged SVG element to highlight. Wrong-answer choices come from the alphabet of lines.
-
-The page inlines the SVG, so click-line questions find `data-line-type` elements in the drawing. Hole circles also carry `data-feature="hole"` and are never selectable.
+The page inlines the SVG, so click-line questions find `data-line-type` elements in the drawing. Hole circles also carry `data-feature="hole"` and are never selectable or highlighted. Identify-line questions highlight only the line named in `highlight`.
 
 ## Sample bank
 
-The current file holds sample Mounting Plate questions: multiple-choice title-block and hole questions, plus Game 1 click-line questions for visible, hidden, center, dimension, and extension lines. Every one is marked `"status": "sample"` so it can be reviewed and replaced.
+The current file holds sample Mounting Plate questions: Game 1 click-line questions, Game 2 identify-line questions for visible, hidden, center, dimension, extension, and leader lines, definition questions for all eleven line types, and hole-callout and title-block follow-ups. Every one is marked `"status": "sample"` so it can be reviewed and replaced.

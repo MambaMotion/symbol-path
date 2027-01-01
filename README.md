@@ -27,7 +27,7 @@ symbol-path/
 
 Open `index.html` through a local static server or the GitHub Pages link. A round draws 10 questions from `questions/bank.json`. Score and missed questions stay in memory only and are gone when the page closes.
 
-The current question bank is a sample set about the Mounting Plate print, including Game 1 click-a-line questions and Game 2 identify-the-highlighted-line questions. Sample Angle Bracket questions are also in the bank, marked `"status": "sample"`, and stay out of live rounds until that print is approved. Each question opens the print on the area it asks about.
+The current question bank is a sample set about the Mounting Plate and Angle Bracket prints, including Game 1 click-a-line questions and Game 2 identify-the-highlighted-line questions. Sample Pipe Flange questions are also in the bank, marked `"status": "sample"`, and stay out of live rounds until that print is approved. Each question opens the print on the area it asks about.
 
 ## Hosting on GitHub Pages
 

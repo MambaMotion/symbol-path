@@ -24,3 +24,13 @@ From the repository root:
 ```bash
 python3 cad/angle_bracket.py
 ```
+
+## Pipe flange
+
+`pipe_flange.py` builds the slip-on plate flange, projects the top and right-side views, cuts a full section for the front view, and writes `drawings/pipe-flange.svg`.
+
+From the repository root:
+
+```bash
+python3 cad/pipe_flange.py
+```

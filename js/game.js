@@ -35,6 +35,8 @@
     dimension: "a dimension line",
     extension: "an extension line",
     leader: "a leader line",
+    "cutting-plane": "a cutting-plane line",
+    section: "a section line",
   };
 
   var CLICK_LINE_TYPES = {
@@ -43,6 +45,8 @@
     center: true,
     dimension: true,
     extension: true,
+    "cutting-plane": true,
+    section: true,
   };
 
   var FULL_SHEET = { x: 0, y: 0, w: 431.8, h: 279.4 };
@@ -58,6 +62,12 @@
       "title-block": { x: 226, y: 200, w: 202, h: 76 },
       "hole-callouts": { x: 18, y: 10, w: 250, h: 118 },
       views: { x: 8, y: 8, w: 258, h: 224 },
+      full: FULL_SHEET,
+    },
+    "drawings/pipe-flange.svg": {
+      "title-block": { x: 226, y: 200, w: 202, h: 76 },
+      "hole-callouts": { x: 36, y: 18, w: 250, h: 150 },
+      views: { x: 16, y: 16, w: 360, h: 200 },
       full: FULL_SHEET,
     },
   };

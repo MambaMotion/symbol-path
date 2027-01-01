@@ -905,6 +905,7 @@ def draw_dimension(
     label: str,
     *,
     text_shift: float = 0.0,
+    text_offset: float = 2.2,
     ids: tuple[str, str, str, str] | None = None,
 ) -> None:
     """Horizontal or vertical dimension with a gap for the measurement."""
@@ -929,7 +930,7 @@ def draw_dimension(
             # Same note placement as the upright 1/2, turned with the
             # dimension: 2.2 mm off the line, on the side away from the part.
             # The text stays horizontal so it reads from the bottom of the sheet.
-            sheet.text(mx + 2.2, my + TEXT_H * 0.35, label, anchor="start")
+            sheet.text(mx + text_offset, my + TEXT_H * 0.35, label, anchor="start")
         else:
             sheet.text(mx, my - 2.2, label)
     else:
@@ -1143,7 +1144,7 @@ def annotate(sheet: Sheet) -> None:
         horizontal=False,
         fixed=pin_cx,
         start=dim_above_1 - EXT_OVER,
-        end=dim_below + EXT_OVER,
+        end=top_bottom + CENTER_OVER,
         short_centers=[pin_cy],
         protected=[
             dim_above_1,
@@ -1151,7 +1152,6 @@ def annotate(sheet: Sheet) -> None:
             pin_cy - pin_r,
             pin_cy + pin_r,
             top_bottom,
-            dim_below,
         ],
     )
 
@@ -1206,7 +1206,7 @@ def annotate(sheet: Sheet) -> None:
         dim_left_1 - EXT_OVER,
         top_bottom,
     )
-    draw_dimension(sheet, dim_left_1, top_bottom, dim_left_1, y_front_hole, "1/2")
+    draw_dimension(sheet, dim_left_1, top_bottom, dim_left_1, y_front_hole, "1/2", text_offset=4.5)
     # The 1 1/2 hole spacing uses the two mounting-hole center lines as extensions.
     draw_dimension(sheet, dim_left_2, y_front_hole, dim_left_2, y_back_hole, "1 1/2")
     draw_extension(sheet, part_right + EXT_GAP, top_top, dim_top_right_2 + EXT_OVER, top_top)
@@ -1275,21 +1275,25 @@ def annotate(sheet: Sheet) -> None:
     # Leaders leave the holes radially. The notes sit in the open area to the
     # right of the top view, clear of the hole-location dimensions.
     hx, hy = top_model(MOUNT_X, MOUNT_Y_BACK)
-    # Rise from the back hole, then run above the 4 dimension so the leader
-    # does not cross the 2 1/2, 3/4, or 4 measurements.
-    tip = (hx, hy - mount_r)
-    elbow = (part_right + 8.0, dim_above_2 - 8.0)
-    sheet.line(tip[0], tip[1], tip[0], elbow[1], "leader", eid="lb-leader-holes")
-    sheet.line(tip[0], elbow[1], elbow[0], elbow[1], "leader")
-    sheet.line(elbow[0], elbow[1], elbow[0] + 8.0, elbow[1], "leader", eid="lb-leader-holes-land")
-    sheet.polygon(arrowhead(tip, (0.0, -1.0)), "leader", eid="lb-leader-holes-arrow")
+    # Place the mounting-hole note above the left dimensions. The leader
+    # approaches the upper-left quadrant of the back hole at an angle, away
+    # from its vertical center line and clear of dimension extensions.
+    tip = (hx - mount_r / math.sqrt(2.0), hy - mount_r / math.sqrt(2.0))
+    elbow = (part_left - 23.0, top_top - 14.4)
+    draw_leader(
+        sheet,
+        tip,
+        elbow,
+        8.0,
+        ids=("lb-leader-holes", "lb-leader-holes-land", "lb-leader-holes-arrow"),
+    )
     sheet.diameter_symbol(elbow[0] + 10.0, elbow[1] - 1.6)
     sheet.text(elbow[0] + 15.2, elbow[1] - 1.6, "1/4, 2 HOLES", size=TEXT_H, anchor="start")
 
-    # Leave the pin hole to the right, below the 1 1/4 text, and finish past
-    # the 2 1/2 depth dimension.
+    # Route the pin-hole leader above the end of the 1 1/4 dimension so it
+    # points to the hole without crossing that dimension line.
     pin_tip = (pin_cx + pin_r, pin_cy)
-    pin_elbow = (dim_top_right_2 + 12.0, pin_cy + 10.0)
+    pin_elbow = (dim_top_right_2 + 12.0, pin_cy - 20.0)
     draw_leader(sheet, pin_tip, pin_elbow, 8.0)
     sheet.diameter_symbol(pin_elbow[0] + 10.0, pin_elbow[1] - 1.6)
     sheet.text(pin_elbow[0] + 15.2, pin_elbow[1] - 1.6, "1/2", size=TEXT_H, anchor="start")

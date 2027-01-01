@@ -67,7 +67,6 @@ THIN = 0.5
 THICK = 1.0
 HIDDEN_DASH = 3.0
 HIDDEN_GAP = 1.5
-CENTER_LONG = 19.0
 CENTER_SHORT = 3.0
 CENTER_GAP = 1.6
 
@@ -78,11 +77,7 @@ DIM_STEP = 8.0
 ARROW_LEN = 3.6
 ARROW_WID = 1.2
 TEXT_H = 3.4
-CENTER_EXT = 3.2  # about 1/8 in past a hole or the part
-# Short center marks must be long enough for one long-short-long sequence.
-# 12 mm long dashes stay clearly longer than the 6 mm hidden dashes.
-CENTER_MARK_LONG = 12.0
-CENTER_MARK_LEN = CENTER_MARK_LONG + CENTER_GAP + CENTER_SHORT + CENTER_GAP + CENTER_MARK_LONG
+CENTER_OVER = 3.0  # 1/8 in past a hole circle, or past a dimension line
 
 # View placement, SVG coordinates (Y down).
 # The right-side view stays left of the title block, and the 3 in. views
@@ -459,69 +454,71 @@ def hidden_dasharray(length: float) -> str:
     return f"{dash:.2f} {HIDDEN_GAP:.2f}"
 
 
-def center_dasharray(length: float, anchors: list[float]) -> str:
-    """Long-short-long center line with a short dash on each hole center.
-
-    Hidden lines use even dashes. Center lines use 19 mm long dashes,
-    3 mm short dashes, and 1.6 mm gaps, matching the Mounting Plate.
-    """
-    gap = CENTER_GAP
-    short = CENTER_SHORT
-    long = CENTER_LONG
-    anchors = sorted(min(max(a, short), length - short) for a in anchors) or [length / 2.0]
-
-    # Reserve a short dash on each hole center, with a gap on both sides.
-    reserved = []
-    for anchor in anchors:
-        reserved.append((anchor - short / 2.0, anchor + short / 2.0))
-
-    dashes: list[tuple[float, float]] = list(reserved)
-
-    def paint(start: float, end: float, start_on_dash: bool) -> None:
-        if end - start < 4.0:
-            if start_on_dash and end - start > 0.8:
-                dashes.append((start, end))
-            return
-        pos = start
-        while end - pos >= 4.0:
-            dash_end = min(end, pos + long)
-            # Leave room for the closing gap before a reserved short dash.
-            if end < length - 0.01 and end - dash_end < gap:
-                dash_end = end
-            if dash_end - pos >= 4.0:
-                dashes.append((pos, dash_end))
-            pos = dash_end + gap
-            if dash_end >= end - 0.01:
-                break
-        if dashes and start_on_dash:
-            pass
-
-    # Each painted span already excludes the gap beside a short dash,
-    # and each span starts on a long dash.
-    paint(0.0, reserved[0][0] - gap, True)
-    for left, right in zip(reserved, reserved[1:]):
-        paint(left[1] + gap, right[0] - gap, True)
-    paint(reserved[-1][1] + gap, length, True)
-
-    dashes.sort()
+def _dasharray(length: float, dashes: list[tuple[float, float]]) -> str:
+    """Turn dash intervals, measured from the line start, into a dash pattern."""
+    dashes = sorted(dashes)
     seq: list[float] = []
     cursor = 0.0
     for start, stop in dashes:
-        if start > cursor + 0.01:
+        if stop - start < 0.05:
+            continue
+        if start > cursor + 0.02:
+            if not seq:
+                seq.append(0.0)
             seq.append(start - cursor)
         seq.append(stop - start)
-        cursor = max(cursor, stop)
-    if cursor < length - 0.05:
-        # Close on a dash.
-        if seq:
-            seq[-1] += length - cursor
+        cursor = stop
+    if cursor < length - 0.05 and seq:
+        seq[-1] += length - cursor
     if len(seq) < 5:
         raise RuntimeError(f"Center line pattern is not long-short-long: {seq}")
-    # Gaps must stay short. A long gap means the pattern was built wrong.
     for index, value in enumerate(seq):
         if index % 2 == 1 and value > 2.2:
             raise RuntimeError(f"Center line gap is too long: {seq}")
     return " ".join(f"{v:.2f}" for v in seq)
+
+
+def hole_center_dashes(
+    centers: list[float],
+    start: float,
+    end: float,
+    outlines: list[float],
+) -> list[tuple[float, float]]:
+    """Short dash on each hole center, long dashes across the hole outlines.
+
+    `start` and `end` are the mark limits, about 1/8 in past the outer holes.
+    A later extension, when the center line locates a dimension, is added by
+    the caller after a gap so this mark still ends just past the hole.
+    """
+    centers = sorted(centers)
+    half = CENTER_SHORT / 2.0
+    gap = CENTER_GAP
+    dashes: list[tuple[float, float]] = []
+    cursor = start
+    for center in centers:
+        short_a = center - half
+        short_b = center + half
+        long_end = short_a - gap
+        if long_end - cursor < 2.0:
+            raise RuntimeError("Center-line long dash is too short to cross the hole")
+        dashes.append((cursor, long_end))
+        dashes.append((short_a, short_b))
+        cursor = short_b + gap
+    if end - cursor < 2.0:
+        raise RuntimeError("Center-line closing dash is too short to cross the hole")
+    dashes.append((cursor, end))
+
+    # A gap must not land on a hole outline. The long dash has to cross it.
+    gaps = []
+    ordered = sorted(dashes)
+    for left, right in zip(ordered, ordered[1:]):
+        gaps.append((left[1], right[0]))
+    for outline in outlines:
+        if any(gap_a - 0.05 <= outline <= gap_b + 0.05 for gap_a, gap_b in gaps):
+            raise RuntimeError(f"Center-line gap lands on hole outline {outline:.2f}")
+        if not any(dash_a - 0.05 <= outline <= dash_b + 0.05 for dash_a, dash_b in ordered):
+            raise RuntimeError(f"Center line does not cross hole outline {outline:.2f}")
+    return dashes
 
 
 def arrowhead(tip: tuple[float, float], direction: tuple[float, float]) -> list[tuple[float, float]]:
@@ -626,23 +623,44 @@ def draw_projected_view(sheet: Sheet, view: dict, mapper, view_name: str) -> Non
         sheet.circle(cx, cy, circ.r * MM, "hidden", feature="hole")
 
 
-def draw_center_line(
+def draw_hole_center_line(
     sheet: Sheet,
-    x1: float,
-    y1: float,
-    x2: float,
-    y2: float,
-    anchor: tuple[float, float] | None = None,
+    *,
+    horizontal: bool,
+    fixed: float,
+    centers: list[float],
+    half_extent: float,
+    outlines: list[float],
+    extend_to: float | None = None,
     eid: str | None = None,
-    anchors: list[tuple[float, float]] | None = None,
 ) -> None:
-    length = math.hypot(x2 - x1, y2 - y1)
-    points = anchors if anchors else ([anchor] if anchor else [])
-    anchor_dists = [math.hypot(px - x1, py - y1) for px, py in points] or [length / 2.0]
-    pattern = center_dasharray(length, anchor_dists)
-    sheet.line(x1, y1, x2, y2, "center", dash=pattern, eid=eid)
-    if " " not in pattern:
-        raise RuntimeError(f"Center line collapsed to a solid stroke: {pattern}")
+    """Draw one hole center line, or one line through a row of holes.
+
+    The short dashes sit on the hole centers. Each outer long dash crosses the
+    hole outline and ends about 1/8 in past the hole. `extend_to` is used only
+    when this center line is also the extension line for a dimension; the line
+    then continues and stops about 1/8 in past that dimension line.
+    """
+    centers = sorted(centers)
+    mark_start = centers[0] - half_extent - CENTER_OVER
+    mark_end = centers[-1] + half_extent + CENTER_OVER
+    dashes = hole_center_dashes(centers, mark_start, mark_end, outlines)
+    line_end = mark_end
+    if extend_to is not None:
+        if extend_to < mark_end + CENTER_GAP + 2.0:
+            raise RuntimeError("Dimension extension is too short for the center line")
+        # End the hole mark, leave a gap, then run one dash out to the dimension.
+        # That dash crosses the part outline and the dimension line.
+        dashes.append((mark_end + CENTER_GAP, extend_to))
+        line_end = extend_to
+    if horizontal:
+        origin = mark_start
+        pattern = _dasharray(line_end - origin, [(a - origin, b - origin) for a, b in dashes])
+        sheet.line(mark_start, fixed, line_end, fixed, "center", dash=pattern, eid=eid)
+    else:
+        origin = mark_start
+        pattern = _dasharray(line_end - origin, [(a - origin, b - origin) for a, b in dashes])
+        sheet.line(fixed, mark_start, fixed, line_end, "center", dash=pattern, eid=eid)
 
 
 def draw_extension(
@@ -791,92 +809,95 @@ def annotate(sheet: Sheet) -> None:
 
     # --- Top view: one center line per hole row and one through the hole column ---
     # The base holes and the upright holes share the same Y locations, so each
-    # row gets a single horizontal center line. Those lines stop about 1/8 in
-    # past the hole-location dimension. The short dash sits on each hole center.
-    upright_left, _ = top_model(0.0, 0.0)
+    # row gets a single horizontal center line. Those lines also locate the
+    # holes, so they continue to the dimension and stop about 1/8 in past it.
     hole_centers = [top_model(x, y) for x, y in BASE_HOLES]
     for cx, cy in hole_centers:
-        # Start far enough left of the hole for a long dash, but do not run
-        # back across the length dimension on the left of the top view.
-        draw_center_line(
+        draw_hole_center_line(
             sheet,
-            cx - CENTER_LONG - CENTER_GAP - CENTER_SHORT / 2.0,
-            cy,
-            dim_top_right_1 + EXT_OVER,
-            cy,
-            anchor=(cx, cy),
+            horizontal=True,
+            fixed=cy,
+            centers=[cx],
+            half_extent=hole_r,
+            outlines=[cx - hole_r, cx + hole_r],
+            extend_to=dim_top_right_1 + EXT_OVER,
         )
     col_x = hole_centers[0][0]
-    draw_center_line(
+    hole_ys = [cy for _, cy in hole_centers]
+    draw_hole_center_line(
         sheet,
-        col_x,
-        hole_centers[1][1] - CENTER_LONG - CENTER_GAP - CENTER_SHORT,
-        col_x,
-        hole_centers[0][1] + CENTER_LONG + CENTER_GAP + CENTER_SHORT,
-        anchors=hole_centers,
+        horizontal=False,
+        fixed=col_x,
+        centers=hole_ys,
+        half_extent=hole_r,
+        outlines=[y + sign * hole_r for y in hole_ys for sign in (-1.0, 1.0)],
         eid="ab-center-top-base-hole",
     )
 
     # Front-view center lines. The base-hole center line is the end of the
     # 2 in. locating dimension, so it stops about 1/8 in past that dimension.
     sx, sy_mid = front_model(HOLE_X, THICKNESS / 2.0)
-    draw_center_line(
+    base_top = FRONT_BOTTOM - THICKNESS * MM
+    draw_hole_center_line(
         sheet,
-        sx,
-        sy_mid - CENTER_LONG - CENTER_GAP - CENTER_SHORT / 2.0,
-        sx,
-        dim_front_hole + EXT_OVER,
-        anchor=(sx, sy_mid),
+        horizontal=False,
+        fixed=sx,
+        centers=[sy_mid],
+        half_extent=THICKNESS * MM / 2.0,
+        outlines=[base_top, FRONT_BOTTOM],
+        extend_to=dim_front_hole + EXT_OVER,
         eid="ab-center-front-base-hole",
     )
     hx0, hy = front_model(0.0, HOLE_Z)
     hx1, _ = front_model(THICKNESS, HOLE_Z)
     hole_mid = (hx0 + hx1) / 2.0
-    # The upright holes coincide in this view. The center line still has to
-    # show a long-short-long sequence, with the short dash on the hole center.
-    mark = CENTER_LONG + CENTER_GAP + CENTER_SHORT / 2.0
-    draw_center_line(
+    # The upright holes coincide in this view. The short dash sits on the
+    # hole center, and the long dashes cross the upright faces.
+    draw_hole_center_line(
         sheet,
-        hole_mid - mark,
-        hy,
-        hole_mid + mark,
-        hy,
-        anchor=(hole_mid, hy),
+        horizontal=True,
+        fixed=hy,
+        centers=[hole_mid],
+        half_extent=THICKNESS * MM / 2.0,
+        outlines=[min(hx0, hx1), max(hx0, hx1)],
     )
 
     # Right-view center lines. One horizontal line runs through both upright
     # holes and continues to the 2 in. dimension, stopping about 1/8 in past it.
     side_holes = [right_model(y, z) for y, z in UPRIGHT_HOLES]
-    mark = CENTER_LONG + CENTER_GAP + CENTER_SHORT / 2.0
-    draw_center_line(
+    side_xs = [cx for cx, _ in side_holes]
+    side_y = side_holes[0][1]
+    draw_hole_center_line(
         sheet,
-        side_holes[0][0] - mark,
-        side_holes[0][1],
-        dim_right_1 + EXT_OVER,
-        side_holes[0][1],
-        anchors=side_holes,
+        horizontal=True,
+        fixed=side_y,
+        centers=side_xs,
+        half_extent=hole_r,
+        outlines=[x + sign * hole_r for x in side_xs for sign in (-1.0, 1.0)],
+        extend_to=dim_right_1 + EXT_OVER,
     )
     for cx, cy in side_holes:
-        draw_center_line(
+        draw_hole_center_line(
             sheet,
-            cx,
-            cy - mark,
-            cx,
-            cy + mark,
-            anchor=(cx, cy),
+            horizontal=False,
+            fixed=cx,
+            centers=[cy],
+            half_extent=hole_r,
+            outlines=[cy - hole_r, cy + hole_r],
             eid="ab-center-side-hole" if _almost(cx, side_holes[0][0]) else None,
         )
 
-    # Right-view center lines for the hidden base holes.
+    # Right-view center lines for the hidden base holes. These stop about
+    # 1/8 in past the base faces; they are not dimension extension lines.
     for x, y in BASE_HOLES:
         sx, sy_mid = right_model(y, THICKNESS / 2.0)
-        draw_center_line(
+        draw_hole_center_line(
             sheet,
-            sx,
-            sy_mid - mark,
-            sx,
-            sy_mid + mark,
-            anchor=(sx, sy_mid),
+            horizontal=False,
+            fixed=sx,
+            centers=[sy_mid],
+            half_extent=THICKNESS * MM / 2.0,
+            outlines=[FRONT_BOTTOM - THICKNESS * MM, FRONT_BOTTOM],
         )
 
     # --- Top-view dimensions ---

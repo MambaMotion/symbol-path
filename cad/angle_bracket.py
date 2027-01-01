@@ -65,8 +65,8 @@ BORDER = 10.0
 # is scaled to a phone. Same values as the Mounting Plate.
 THIN = 0.5
 THICK = 1.0
-HIDDEN_DASH = 6.0
-HIDDEN_GAP = 1.6
+HIDDEN_DASH = 3.0
+HIDDEN_GAP = 1.5
 CENTER_LONG = 19.0
 CENTER_SHORT = 3.0
 CENTER_GAP = 1.6

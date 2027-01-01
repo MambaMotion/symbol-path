@@ -12,20 +12,20 @@
     <line x1="124.200" y1="98.800" x2="124.200" y2="22.600" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <circle cx="98.800" cy="79.750" r="6.350" fill="none" stroke="#111" stroke-width="1.0" data-line-type="visible" data-feature="hole" />
     <circle cx="98.800" cy="41.650" r="6.350" fill="none" stroke="#111" stroke-width="1.0" data-line-type="visible" data-feature="hole" />
-    <line x1="48.000" y1="35.300" x2="60.700" y2="35.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line x1="48.000" y1="73.400" x2="60.700" y2="73.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line x1="48.000" y1="48.000" x2="60.700" y2="48.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line id="ab-hidden-top-upright-hole" x1="48.000" y1="86.100" x2="60.700" y2="86.100" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
+    <line x1="48.000" y1="35.300" x2="60.700" y2="35.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line x1="48.000" y1="73.400" x2="60.700" y2="73.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line x1="48.000" y1="48.000" x2="60.700" y2="48.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line id="ab-hidden-top-upright-hole" x1="48.000" y1="86.100" x2="60.700" y2="86.100" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
     <line x1="48.000" y1="120.800" x2="48.000" y2="197.000" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <line x1="60.700" y1="120.800" x2="60.700" y2="184.300" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <line x1="124.200" y1="184.300" x2="124.200" y2="197.000" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <line id="ab-visible-front-bottom" x1="48.000" y1="197.000" x2="124.200" y2="197.000" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <line x1="48.000" y1="120.800" x2="60.700" y2="120.800" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <line x1="60.700" y1="184.300" x2="124.200" y2="184.300" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
-    <line x1="105.150" y1="184.300" x2="105.150" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line id="ab-hidden-front-base-hole" x1="92.450" y1="184.300" x2="92.450" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line x1="48.000" y1="139.850" x2="60.700" y2="139.850" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line x1="48.000" y1="152.550" x2="60.700" y2="152.550" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
+    <line x1="105.150" y1="184.300" x2="105.150" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line id="ab-hidden-front-base-hole" x1="92.450" y1="184.300" x2="92.450" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line x1="48.000" y1="139.850" x2="60.700" y2="139.850" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line x1="48.000" y1="152.550" x2="60.700" y2="152.550" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
     <line x1="146.200" y1="197.000" x2="146.200" y2="120.800" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <line x1="222.400" y1="197.000" x2="222.400" y2="120.800" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <line x1="222.400" y1="197.000" x2="146.200" y2="197.000" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
@@ -33,10 +33,10 @@
     <line x1="222.400" y1="184.300" x2="146.200" y2="184.300" stroke="#111" stroke-width="1.0" stroke-linecap="butt" fill="none" data-line-type="visible" />
     <circle cx="203.350" cy="146.200" r="6.350" fill="none" stroke="#111" stroke-width="1.0" data-line-type="visible" data-feature="hole" />
     <circle cx="165.250" cy="146.200" r="6.350" fill="none" stroke="#111" stroke-width="1.0" data-line-type="visible" data-feature="hole" />
-    <line x1="158.900" y1="197.000" x2="158.900" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line x1="171.600" y1="197.000" x2="171.600" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line x1="197.000" y1="197.000" x2="197.000" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line x1="209.700" y1="197.000" x2="209.700" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
+    <line x1="158.900" y1="197.000" x2="158.900" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line x1="171.600" y1="197.000" x2="171.600" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line x1="197.000" y1="197.000" x2="197.000" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
+    <line x1="209.700" y1="197.000" x2="209.700" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="3.23 1.50" />
     <line x1="76.700" y1="79.750" x2="141.200" y2="79.750" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00 1.60 18.70" />
     <line x1="76.700" y1="41.650" x2="141.200" y2="41.650" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00 1.60 18.70" />
     <line id="ab-center-top-base-hole" x1="98.800" y1="18.050" x2="98.800" y2="103.350" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="20.50 1.60 3.00 1.60 19.00 1.60 11.30 1.60 3.00 1.60 20.50" />

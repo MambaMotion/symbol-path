@@ -775,6 +775,67 @@ def front_hole_center_dashes(
     return start, dashes
 
 
+def side_hole_center_dashes(
+    x_left: float,
+    x_right: float,
+    hole_r: float,
+    part_right: float,
+    dim_x: float,
+    extend_to: float,
+) -> tuple[float, list[tuple[float, float]]]:
+    """Horizontal center line through the two right-view upright holes.
+
+    Each hole keeps a short dash on its center. A further short dash sits
+    midway between the circles, matching the top-view column line. Past the
+    right-hand circle the line keeps alternating long and short dashes and
+    stops about 1/8 in past the 2 in. dimension.
+    """
+    if x_right <= x_left:
+        raise RuntimeError("Right-view hole centers are out of order")
+    half = CENTER_SHORT / 2.0
+    gap = CENTER_GAP
+    start = x_left - hole_r - CENTER_OVER
+    mid = (x_left + x_right) / 2.0
+    hole_outline = x_right + hole_r
+    mid_part = (hole_outline + part_right) / 2.0
+    mid_dim = (part_right + dim_x) / 2.0
+    dashes = [
+        (start, x_left - half - gap),
+        (x_left - half, x_left + half),
+        (x_left + half + gap, mid - half - gap),
+        (mid - half, mid + half),
+        (mid + half + gap, x_right - half - gap),
+        (x_right - half, x_right + half),
+        (x_right + half + gap, mid_part - half - gap),
+        (mid_part - half, mid_part + half),
+        (mid_part + half + gap, mid_dim - half - gap),
+        (mid_dim - half, mid_dim + half),
+        (mid_dim + half + gap, extend_to),
+    ]
+    between = (x_left + hole_r, x_right - hole_r)
+    if not (between[0] < mid - half and mid + half < between[1]):
+        raise RuntimeError("Short dash between the right-view holes misses the open span")
+    if not (hole_outline < mid_part - half and mid_part + half < part_right):
+        raise RuntimeError("Right-view short dash misses the span before the outline")
+    if not (part_right < mid_dim - half and mid_dim + half < dim_x):
+        raise RuntimeError("Right-view short dash misses the span past the outline")
+    for dash_a, dash_b in dashes:
+        if dash_b - dash_a > CENTER_LONG + 0.05:
+            raise RuntimeError("Right-view center dash reads as a solid line")
+    _assert_center_crossings(
+        dashes,
+        [
+            x_left - hole_r,
+            x_left + hole_r,
+            x_right - hole_r,
+            hole_outline,
+            part_right,
+            dim_x,
+        ],
+    )
+    return start, dashes
+
+
 def draw_hole_center_line(
     sheet: Sheet,
     *,
@@ -1057,21 +1118,25 @@ def annotate(sheet: Sheet) -> None:
     )
 
     # Right-view center lines. One horizontal line runs through both upright
-    # holes and continues to the 2 in. dimension, stopping about 1/8 in past it.
+    # holes, with a short dash midway between the circles, and continues in
+    # the long-short pattern to the 2 in. dimension, stopping about 1/8 in past it.
     side_holes = [right_model(y, z) for y, z in UPRIGHT_HOLES]
-    side_xs = [cx for cx, _ in side_holes]
+    side_xs = sorted(cx for cx, _ in side_holes)
     side_y = side_holes[0][1]
-    draw_hole_center_line(
-        sheet,
-        horizontal=True,
-        fixed=side_y,
-        centers=side_xs,
-        half_extent=hole_r,
-        outlines=[x + sign * hole_r for x in side_xs for sign in (-1.0, 1.0)],
-        extend_to=dim_right_1 + EXT_OVER,
-        continuous_extend=True,
-        protected=[max(side_xs) + hole_r, right_right, dim_right_1],
+    side_start, side_dashes = side_hole_center_dashes(
+        side_xs[0],
+        side_xs[1],
+        hole_r,
+        right_right,
+        dim_right_1,
+        dim_right_1 + EXT_OVER,
     )
+    side_end = dim_right_1 + EXT_OVER
+    side_pattern = _dasharray(
+        side_end - side_start,
+        [(a - side_start, b - side_start) for a, b in side_dashes],
+    )
+    sheet.line(side_start, side_y, side_end, side_y, "center", dash=side_pattern)
     for cx, cy in side_holes:
         draw_hole_center_line(
             sheet,

@@ -57,7 +57,7 @@
     "drawings/angle-bracket.svg": {
       "title-block": { x: 226, y: 200, w: 202, h: 76 },
       "hole-callouts": { x: 18, y: 10, w: 250, h: 118 },
-      views: { x: 16, y: 10, w: 250, h: 220 },
+      views: { x: 8, y: 8, w: 258, h: 224 },
       full: FULL_SHEET,
     },
   };

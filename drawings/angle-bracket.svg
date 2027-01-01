@@ -37,18 +37,16 @@
     <line x1="171.600" y1="197.000" x2="171.600" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
     <line x1="197.000" y1="197.000" x2="197.000" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
     <line x1="209.700" y1="197.000" x2="209.700" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="hidden" stroke-dasharray="5.55 1.60" />
-    <line x1="44.800" y1="79.750" x2="141.200" y2="79.750" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="13.10 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 1.50" />
-    <line id="ab-center-top-base-hole" x1="98.800" y1="70.200" x2="98.800" y2="89.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.45 1.60 3.00 1.60 6.45" />
-    <line x1="44.800" y1="41.650" x2="141.200" y2="41.650" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="13.10 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 1.50" />
-    <line x1="98.800" y1="32.100" x2="98.800" y2="51.200" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.45 1.60 3.00 1.60 6.45" />
-    <line id="ab-center-front-base-hole" x1="98.800" y1="181.100" x2="98.800" y2="212.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="3.31 1.60 9.27 1.60 3.00 1.60 10.51" />
-    <line x1="44.800" y1="146.200" x2="63.900" y2="146.200" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.45 1.60 3.00 1.60 6.45" />
-    <line x1="155.700" y1="146.200" x2="239.400" y2="146.200" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.05 1.60 3.00 1.60 19.00 1.60 3.00 1.60 19.00 1.60 3.00 1.60 8.05" />
-    <line id="ab-center-side-hole" x1="165.250" y1="136.650" x2="165.250" y2="155.750" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.45 1.60 3.00 1.60 6.45" />
-    <line x1="193.800" y1="146.200" x2="212.900" y2="146.200" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.45 1.60 3.00 1.60 6.45" />
-    <line x1="203.350" y1="136.650" x2="203.350" y2="155.750" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.45 1.60 3.00 1.60 6.45" />
-    <line x1="165.250" y1="181.100" x2="165.250" y2="200.200" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.45 1.60 3.00 1.60 6.45" />
-    <line x1="203.350" y1="181.100" x2="203.350" y2="200.200" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="6.45 1.60 3.00 1.60 6.45" />
+    <line x1="76.700" y1="79.750" x2="141.200" y2="79.750" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00 1.60 18.70" />
+    <line x1="76.700" y1="41.650" x2="141.200" y2="41.650" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00 1.60 18.70" />
+    <line id="ab-center-top-base-hole" x1="98.800" y1="18.050" x2="98.800" y2="103.350" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="20.50 1.60 3.00 1.60 19.00 1.60 11.30 1.60 3.00 1.60 20.50" />
+    <line id="ab-center-front-base-hole" x1="98.800" y1="168.550" x2="98.800" y2="212.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 18.25" />
+    <line x1="32.250" y1="146.200" x2="76.450" y2="146.200" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00" />
+    <line x1="143.150" y1="146.200" x2="239.400" y2="146.200" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00 1.60 11.30 1.60 3.00 1.60 19.00 1.60 12.35" />
+    <line id="ab-center-side-hole" x1="165.250" y1="124.100" x2="165.250" y2="168.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00" />
+    <line x1="203.350" y1="124.100" x2="203.350" y2="168.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00" />
+    <line x1="165.250" y1="168.550" x2="165.250" y2="212.750" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00" />
+    <line x1="203.350" y1="168.550" x2="203.350" y2="212.750" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="center" stroke-dasharray="19.00 1.60 3.00 1.60 19.00" />
     <line x1="46.500" y1="22.600" x2="31.000" y2="22.600" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="46.500" y1="98.800" x2="31.000" y2="98.800" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line x1="34.000" y1="22.600" x2="34.000" y2="57.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
@@ -80,13 +78,13 @@
     <polygon id="ab-dim-width-arrow-l" points="48.000,217.000 51.600,216.400 51.600,217.600" fill="#111" stroke="none" data-line-type="dimension" />
     <polygon id="ab-dim-width-arrow-r" points="124.200,217.000 120.600,217.600 120.600,216.400" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="86.100" y="218.190" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3</text>
-    <line x1="46.500" y1="120.800" x2="31.000" y2="120.800" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
-    <line x1="46.500" y1="197.000" x2="31.000" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
-    <line id="ab-dim-height-a" x1="34.000" y1="120.800" x2="34.000" y2="156.100" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <line id="ab-dim-height-b" x1="34.000" y1="161.700" x2="34.000" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <polygon id="ab-dim-height-arrow-t" points="34.000,120.800 34.600,124.400 33.400,124.400" fill="#111" stroke="none" data-line-type="dimension" />
-    <polygon id="ab-dim-height-arrow-b" points="34.000,197.000 33.400,193.400 34.600,193.400" fill="#111" stroke="none" data-line-type="dimension" />
-    <text x="34.000" y="160.090" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3</text>
+    <line x1="46.500" y1="120.800" x2="21.000" y2="120.800" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line x1="46.500" y1="197.000" x2="21.000" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
+    <line id="ab-dim-height-a" x1="24.000" y1="120.800" x2="24.000" y2="156.100" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line id="ab-dim-height-b" x1="24.000" y1="161.700" x2="24.000" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <polygon id="ab-dim-height-arrow-t" points="24.000,120.800 24.600,124.400 23.400,124.400" fill="#111" stroke="none" data-line-type="dimension" />
+    <polygon id="ab-dim-height-arrow-b" points="24.000,197.000 23.400,193.400 24.600,193.400" fill="#111" stroke="none" data-line-type="dimension" />
+    <text x="24.000" y="160.090" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3</text>
     <line x1="125.700" y1="184.300" x2="139.200" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line id="ab-ext-thick-bottom" x1="125.700" y1="197.000" x2="139.200" y2="197.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line id="ab-dim-thick-a" x1="136.200" y1="176.300" x2="136.200" y2="184.300" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />

@@ -8,6 +8,10 @@
     "angle-bracket": {
       "drawing": "drawings/angle-bracket.svg",
       "approved": true
+    },
+    "pipe-flange": {
+      "drawing": "drawings/pipe-flange.svg",
+      "approved": true
     }
   },
   "questions": [
@@ -1463,6 +1467,379 @@
         "Visible line"
       ],
       "explanation": "A leader is a thin line with an arrowhead that calls out a specific feature or note."
+    },
+    {
+      "id": "pf-sample-title",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-identification",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "What is the title of this part?",
+      "answer": "PIPE FLANGE",
+      "choices": [
+        "PIPE FLANGE",
+        "MOUNTING PLATE",
+        "ANGLE BRACKET",
+        "LOCATOR BLOCK"
+      ],
+      "explanation": "The TITLE field in the title block reads PIPE FLANGE."
+    },
+    {
+      "id": "pf-sample-drawing-number",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-identification",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "What is the drawing number of this print?",
+      "answer": "SP-103",
+      "choices": [
+        "SP-103",
+        "SP-102",
+        "A36",
+        "1 OF 1"
+      ],
+      "explanation": "The DRAWING NO. field in the title block is SP-103."
+    },
+    {
+      "id": "pf-sample-material",
+      "status": "sample",
+      "game": 2,
+      "topic": "title-material",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "multiple-choice",
+      "focus": "title-block",
+      "prompt": "What material is the pipe flange made from?",
+      "answer": "ASTM A36 STEEL",
+      "choices": [
+        "ASTM A36 STEEL",
+        "AISI 1020 STEEL",
+        "ALUMINUM 6061",
+        "CAST IRON"
+      ],
+      "explanation": "The MATERIAL field in the title block reads ASTM A36 STEEL."
+    },
+    {
+      "id": "pf-sample-hole-diameter",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-diameter",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "multiple-choice",
+      "focus": "hole-callouts",
+      "prompt": "What is the diameter of the bolt holes?",
+      "answer": "3/4 inch",
+      "choices": [
+        "3/4 inch",
+        "1/2 inch",
+        "2 inches",
+        "3 1/2 inches"
+      ],
+      "explanation": "The hole callout reads ⌀3/4, 4 HOLES, so each bolt hole is 3/4 inch in diameter."
+    },
+    {
+      "id": "pf-sample-hole-count",
+      "status": "sample",
+      "game": 2,
+      "topic": "hole-count",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "multiple-choice",
+      "focus": "hole-callouts",
+      "prompt": "How many holes does the callout ⌀3/4, 4 HOLES specify?",
+      "answer": "4",
+      "choices": [
+        "4",
+        "1",
+        "2",
+        "5"
+      ],
+      "explanation": "The words 4 HOLES mean the print has four holes of that size."
+    },
+    {
+      "id": "pf-sample-click-visible",
+      "status": "sample",
+      "game": 1,
+      "topic": "visible-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "visible",
+      "prompt": "Click a visible line on this print.",
+      "answer": "A visible line",
+      "explanation": "A visible line is a thick line that defines the shape and shows the outline and edges of an object."
+    },
+    {
+      "id": "pf-sample-click-hidden",
+      "status": "sample",
+      "game": 1,
+      "topic": "hidden-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "hidden",
+      "prompt": "Click a hidden line on this print.",
+      "answer": "A hidden line",
+      "explanation": "A hidden line is a thin dashed line that shows features hidden from view."
+    },
+    {
+      "id": "pf-sample-click-center",
+      "status": "sample",
+      "game": 1,
+      "topic": "center-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "center",
+      "prompt": "Click a center line on this print.",
+      "answer": "A center line",
+      "explanation": "A center line is a thin line of alternating long and short dashes that locates the centers of arcs and circles."
+    },
+    {
+      "id": "pf-sample-click-dimension",
+      "status": "sample",
+      "game": 1,
+      "topic": "dimension-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "dimension",
+      "prompt": "Click a dimension line on this print.",
+      "answer": "A dimension line",
+      "explanation": "A dimension line is a thin line that shows the size or location of a feature, with the measurement placed in it."
+    },
+    {
+      "id": "pf-sample-click-extension",
+      "status": "sample",
+      "game": 1,
+      "topic": "extension-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "extension",
+      "prompt": "Click an extension line on this print.",
+      "answer": "An extension line",
+      "explanation": "An extension line is a thin line that extends from the object to show where a dimension starts and ends."
+    },
+    {
+      "id": "pf-sample-click-cutting-plane",
+      "status": "sample",
+      "game": 2,
+      "topic": "cutting-plane-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "cutting-plane",
+      "prompt": "Click a cutting-plane line on this print.",
+      "answer": "A cutting-plane line",
+      "explanation": "A cutting-plane line is a thick line with arrows at its ends that shows where a part is cut to reveal internal features."
+    },
+    {
+      "id": "pf-sample-click-section",
+      "status": "sample",
+      "game": 2,
+      "topic": "section-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "click-line",
+      "focus": "views",
+      "targetLineType": "section",
+      "prompt": "Click a section line on this print.",
+      "answer": "A section line",
+      "explanation": "A section line is a thin line drawn at an angle on the cut surface to identify internal features."
+    },
+    {
+      "id": "pf-sample-identify-visible",
+      "status": "sample",
+      "game": 2,
+      "topic": "visible-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"pf-visible-section-bottom\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Visible line",
+      "choices": [
+        "Visible line",
+        "Hidden line",
+        "Center line",
+        "Section line"
+      ],
+      "explanation": "A visible line is a thick line that defines the shape and shows the outline and edges of an object."
+    },
+    {
+      "id": "pf-sample-identify-hidden",
+      "status": "sample",
+      "game": 2,
+      "topic": "hidden-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"pf-hidden-right-bore\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Hidden line",
+      "choices": [
+        "Hidden line",
+        "Visible line",
+        "Center line",
+        "Phantom line"
+      ],
+      "explanation": "A hidden line is a thin dashed line that shows features hidden from view."
+    },
+    {
+      "id": "pf-sample-identify-center",
+      "status": "sample",
+      "game": 2,
+      "topic": "center-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"pf-center-hole\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Center line",
+      "choices": [
+        "Center line",
+        "Hidden line",
+        "Extension line",
+        "Phantom line"
+      ],
+      "explanation": "A center line is a thin line of alternating long and short dashes that locates the centers of arcs and circles."
+    },
+    {
+      "id": "pf-sample-identify-dimension",
+      "status": "sample",
+      "game": 2,
+      "topic": "dimension-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"pf-dim-bc-a\"], [id=\"pf-dim-bc-b\"], [id=\"pf-dim-bc-arrow-t\"], [id=\"pf-dim-bc-arrow-b\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Dimension line",
+      "choices": [
+        "Dimension line",
+        "Extension line",
+        "Leader line",
+        "Visible line"
+      ],
+      "explanation": "A dimension line is a thin line that shows the size or location of a feature, with the measurement placed in it."
+    },
+    {
+      "id": "pf-sample-identify-extension",
+      "status": "sample",
+      "game": 2,
+      "topic": "extension-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"pf-ext-thick-bottom\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Extension line",
+      "choices": [
+        "Extension line",
+        "Dimension line",
+        "Center line",
+        "Visible line"
+      ],
+      "explanation": "An extension line is a thin line that extends from the object to show where a dimension starts and ends."
+    },
+    {
+      "id": "pf-sample-identify-leader",
+      "status": "sample",
+      "game": 2,
+      "topic": "leader-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "identify-line",
+      "focus": "hole-callouts",
+      "highlight": "[id=\"pf-leader-holes\"], [id=\"pf-leader-holes-land\"], [id=\"pf-leader-holes-arrow\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Leader line",
+      "choices": [
+        "Leader line",
+        "Dimension line",
+        "Extension line",
+        "Visible line"
+      ],
+      "explanation": "A leader is a thin line with an arrowhead that calls out a specific feature or note."
+    },
+    {
+      "id": "pf-sample-identify-cutting-plane",
+      "status": "sample",
+      "game": 2,
+      "topic": "cutting-plane-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"pf-cutting-plane\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Cutting-plane line",
+      "choices": [
+        "Cutting-plane line",
+        "Visible line",
+        "Center line",
+        "Phantom line"
+      ],
+      "explanation": "A cutting-plane line is a thick line with arrows at its ends that shows where a part is cut to reveal internal features."
+    },
+    {
+      "id": "pf-sample-identify-section",
+      "status": "sample",
+      "game": 2,
+      "topic": "section-lines",
+      "part": "pipe-flange",
+      "symbol": null,
+      "drawing": "drawings/pipe-flange.svg",
+      "interaction": "identify-line",
+      "focus": "views",
+      "highlight": "[id=\"pf-section-hatch\"]",
+      "prompt": "What type of line is highlighted?",
+      "answer": "Section line",
+      "choices": [
+        "Section line",
+        "Hidden line",
+        "Center line",
+        "Visible line"
+      ],
+      "explanation": "A section line is a thin line drawn at an angle on the cut surface to identify internal features."
     }
   ]
 }

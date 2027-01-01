@@ -50,8 +50,8 @@
     <polygon points="64.000,113.900 64.600,117.500 63.400,117.500" fill="#111" stroke="none" data-line-type="dimension" />
     <polygon points="64.000,101.200 63.400,97.600 64.600,97.600" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="68.500" y="108.740" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="start" fill="#111">1/2</text>
-    <line x1="48.000" y1="101.200" x2="48.000" y2="84.950" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <line x1="48.000" y1="79.350" x2="48.000" y2="63.100" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="48.000" y1="101.200" x2="48.000" y2="87.525" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="48.000" y1="76.775" x2="48.000" y2="63.100" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <polygon points="48.000,101.200 48.600,104.800 47.400,104.800" fill="#111" stroke="none" data-line-type="dimension" />
     <polygon points="48.000,63.100 47.400,59.500 48.600,59.500" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="48.000" y="83.340" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">1 1/2</text>
@@ -89,15 +89,15 @@
     <polygon points="97.050,125.900 100.650,125.300 100.650,126.500" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="87.525" y="127.090" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">3/4</text>
     <line x1="181.100" y1="113.900" x2="198.600" y2="113.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
-    <line x1="195.600" y1="113.900" x2="195.600" y2="100.825" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <line x1="195.600" y1="95.225" x2="195.600" y2="82.150" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="195.600" y1="113.900" x2="195.600" y2="103.400" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line x1="195.600" y1="92.650" x2="195.600" y2="82.150" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <polygon points="195.600,113.900 196.200,117.500 195.000,117.500" fill="#111" stroke="none" data-line-type="dimension" />
     <polygon points="195.600,82.150 195.000,78.550 196.200,78.550" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="195.600" y="99.215" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">1 1/4</text>
     <line x1="76.500" y1="149.900" x2="57.000" y2="149.900" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
     <line id="lb-ext-height-bottom" x1="76.500" y1="188.000" x2="57.000" y2="188.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="extension" />
-    <line id="lb-dim-height-a" x1="60.000" y1="149.900" x2="60.000" y2="166.150" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
-    <line id="lb-dim-height-b" x1="60.000" y1="171.750" x2="60.000" y2="188.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line id="lb-dim-height-a" x1="60.000" y1="149.900" x2="60.000" y2="163.575" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
+    <line id="lb-dim-height-b" x1="60.000" y1="174.325" x2="60.000" y2="188.000" stroke="#111" stroke-width="0.5" stroke-linecap="butt" fill="none" data-line-type="dimension" />
     <polygon id="lb-dim-height-arrow-t" points="60.000,149.900 59.400,146.300 60.600,146.300" fill="#111" stroke="none" data-line-type="dimension" />
     <polygon id="lb-dim-height-arrow-b" points="60.000,188.000 60.600,191.600 59.400,191.600" fill="#111" stroke="none" data-line-type="dimension" />
     <text x="60.000" y="170.140" font-family="DejaVu Sans, sans-serif" font-size="3.40" font-weight="normal" text-anchor="middle" fill="#111">1 1/2</text>

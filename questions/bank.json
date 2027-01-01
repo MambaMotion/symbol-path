@@ -11,7 +11,7 @@
     },
     "pipe-flange": {
       "drawing": "drawings/pipe-flange.svg",
-      "approved": false
+      "approved": true
     }
   },
   "questions": [

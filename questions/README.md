@@ -30,4 +30,4 @@ The page inlines the SVG, so click-line questions find `data-line-type` elements
 
 The current file holds sample Mounting Plate questions: Game 1 click-line questions, Game 2 identify-line questions for visible, hidden, center, dimension, extension, and leader lines, definition questions for all eleven line types, and hole-callout and title-block follow-ups. It also holds smaller sample sets for the Angle Bracket and the Pipe Flange, including the first cutting-plane and section-line questions. Every question is marked `"status": "sample"` so it can be reviewed and replaced.
 
-`parts` records whether a drawing has passed owner review. The game draws live rounds only from approved parts. Set `"approved": true` for a part after its print is accepted. The Pipe Flange stays `"approved": false` until that review.
+`parts` records whether a drawing has passed owner review. The game draws live rounds only from approved parts. Set `"approved": true` for a part after its print is accepted. The Mounting Plate, Angle Bracket, and Pipe Flange are approved.

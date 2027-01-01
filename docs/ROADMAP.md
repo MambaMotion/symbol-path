@@ -43,14 +43,14 @@ In progress on the Mounting Plate. Sample click-line questions are in the bank f
 - Questions for visible, hidden, center, dimension, and extension lines.
 
 ## Phase 6 — Game 2: "What type of line is highlighted?"
-In progress on the Mounting Plate. Sample identify-line, definition, hole-callout, and title-block questions are in the bank for Jacob to review. Identifying phantom, cutting-plane, section, and break lines on a print waits for Phase 7 parts that contain them.
+In progress on the Mounting Plate. Sample identify-line, definition, hole-callout, and title-block questions are in the bank for Jacob to review. The approved Pipe Flange print includes cutting-plane and section lines. Identifying phantom and break lines on a print waits for later Phase 7 parts that contain them.
 - Highlight a line and ask for its type, with wrong answers drawn from the full alphabet of lines.
 - Use the finalized definitions.
 - Add hole-callout and title-block follow-up questions within Game 2.
 
 ## Phase 7 — Remaining parts
-In progress. The Mounting Plate and the Angle Bracket are approved and in live rounds. The Pipe Flange print SP-103 is drawn and waiting for owner review; it stays out of live rounds until that drawing is approved. Four parts remain after that review: Locator Block, Flanged Hub, Drive Shaft, and Tie Bar.
-- Model, export, annotate, tag, and review the remaining parts: Pipe Flange, Locator Block, Flanged Hub, Drive Shaft, and Tie Bar.
+In progress. The Mounting Plate, the Angle Bracket, and the Pipe Flange (SP-103) are approved and in live rounds. Four parts remain: Locator Block, Flanged Hub, Drive Shaft, and Tie Bar.
+- Model, export, annotate, tag, and review the remaining parts: Locator Block, Flanged Hub, Drive Shaft, and Tie Bar.
 - Include the advanced lines (phantom, cutting-plane, section, long break, short break) on the parts where they naturally belong.
 - Add each part to Game 1's rotation as its drawing passes review (Game 1 rotates through all seven parts).
 - Add click, identify, and define questions for the advanced lines.
